@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniGuard - Night Vehicle Entry Management</title>
+
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../assets/css/common.css">
+  <link rel="stylesheet" href="../oic-notifications.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="brand-header">
+                <div class="brand-logo">
+                    <img src="../../images/logo.png" alt="UniGuard Logo" class="logopng">
+                </div>
+                <div class="brand-text">
+                    <h2>UniGuard Security</h2>
+                    <p>Officer in Charge</p>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <span class="menu-label">OIC OPERATIONS</span>
+                <a href="../dashboard/dashboard.html" class="nav-item"><i class="fa-solid fa-chart-line"></i> OIC Dashboard</a>
+                <a href="../assignTasks/assignTask.html" class="nav-item"><i class="fa-solid fa-list-check"></i> Assign Tasks</a>
+                <a href="../csoDirectives/csoDirectives.html"class="nav-item"><i class="fa-solid fa-user-shield"></i> CSO Management</a>
+                <a href="../incidents/incidents.html" class="nav-item"><i class="fa-solid fa-triangle-exclamation"></i>Incident Reports</a>
+                <a href="../visitorPass/visitorPass.html" class="nav-item"><i class="fa-solid fa-id-card"></i> Visitor Requests</a>
+                <a href="../events/events.html" class="nav-item"><i class="fa-solid fa-car-side"></i> Manage Events</a>
+                <a href="nightVehicle.html" class="nav-item active"><i class="fa-solid fa-car-side"></i> Night Vehicle Entry</a>
+                <a href="../reports/reports.html" class="nav-item"><i class="fa-solid fa-file-invoice"></i> Department Reports</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout" onclick="window.location.href='../loginPage.html'"><i class="fa-solid fa-power-off"></i> LOGOUT</button>
+            </div>
+        </aside>
+
+        <!-- MAIN WRAPPER -->
+        <main class="main-wrapper">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <div class="welcome-greet">
+          <div class="welcome-icon"><i class="fa-solid fa-sun"></i></div>
+          <div class="welcome-text">
+            <span class="welcome-hi">Good morning,</span>
+            <span class="welcome-name">Saman</span>
+          </div>
+        </div>
+
+                <div class="topbar-right">
+                    <div class="time-display">
+                        <span id="current-time" class="time-text">--:--:-- PM</span>
+                        <span id="current-date" class="date-text">-- ---- ----</span>
+                    </div>
+
+                    <div class="notification-wrapper">
+                      <div class="notification-icon" id="notifBell">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="badge" id="notifBadge" style="display:none;">0</span>
+                      </div>
+                      <div class="notification-dropdown" id="notifDropdown">
+                        <div class="notif-header">
+                          <h4>Notifications</h4>
+                          <a href="#" id="notifMarkRead">Mark all as read</a>
+                        </div>
+                        <div class="notif-list">
+                          <div class="notif-empty">
+                            <i class="fa-regular fa-bell"></i>
+                            <span>Loading live alerts...</span>
+                          </div>
+                        </div>
+                        <a href="../incidents/incidents.html" class="notif-footer">View All Incident Alerts</a>
+                      </div>
+                    </div>
+
+                    <a href="../myprofile.html" class="user-profile-link">
+                    <div class="user-profile">
+                        <img src="https://i.pravatar.cc/100?img=68" alt="Profile Avatar" class="avatar">
+                        <div class="user-info">
+                            <span class="user-name">Saman Perera</span>
+                            <span class="user-role">OIC - SCIENCE BLOCK & LABORATORIES</span>
+                        </div>
+                    </div>
+                    </a>
+                </div>
+            </header>
+
+            <!-- PAGE CONTENT -->
+            <div class="dashboard-content">
+
+                <!-- BANNER -->
+                <section class="banner-card">
+                    <div class="blue-accent"></div>
+                    <div class="banner-body">
+                        <h1>Night Vehicle Access Control</h1>
+                    </div>
+                </section>
+
+                <!-- STAT CARDS -->
+                <section class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">PENDING REQUESTS</span>
+                        <div class="stat-value">
+                            <span class="stat-num orange" id="countPendingVehicles">0</span>
+                        </div>
+                        <span class="stat-text">Awaiting OIC Review</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-label">ACTIVE NIGHT PASSES</span>
+                        <div class="stat-value">
+                            <span class="stat-num green" id="countActivePasses">0</span>
+                        </div>
+                        <span class="stat-text">Synced to Gate JSOs</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-label">REJECTED APPLICATIONS</span>
+                        <div class="stat-value">
+                            <span class="stat-num red" id="countRejectedVehicles">0</span>
+                        </div>
+                        <span class="stat-text">Declined Night Entry</span>
+                    </div>
+                </section>
+
+                <!-- SECTION 1: INCOMING REQUESTS -->
+                <section class="table-card">
+                    <div class="table-header">
+                        <h3><i class="fa-solid fa-clock-rotate-left"></i> Pending Student & Staff Access Requests</h3>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table" id="pendingRequestsTable">
+                            <thead>
+                                <tr>
+                                    <th>Req ID</th>
+                                    <th>Applicant Name & Role</th>
+                                    <th>Vehicle Details</th>
+                                    <th>Plate Number</th>
+                                    <th>Requested Window</th>
+                                    <th>Reason for Access</th>
+                                    <th>OIC Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pendingRequestsBody">
+                                <tr>
+                                    <td colspan="7" style="text-align:center; padding:2rem; color:#94a3b8;">
+                                        <i class="fa-solid fa-spinner fa-spin"></i> Loading pending requests for your sector...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- SECTION 2: LIVE JSO SYNCED REGISTRY -->
+                <section class="table-card">
+                    <div class="table-header">
+                        <h3><i class="fa-solid fa-shield-cat"></i> Active Night Vehicle Entry Registry (Visible to Gate
+                            JSOs)</h3>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table" id="activeNightRegistryTable">
+                            <thead>
+                                <tr>
+                                    <th>Pass Code</th>
+                                    <th>Vehicle Plate</th>
+                                    <th>Vehicle Type</th>
+                                    <th>Owner Name & Category</th>
+                                    <th>Valid Duration</th>
+                                    <th>Status</th>
+                                    <th>Gate Control Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activeRegistryBody">
+                                <tr>
+                                    <td colspan="7" style="text-align:center; padding:2rem; color:#94a3b8;">
+                                        <i class="fa-solid fa-spinner fa-spin"></i> Loading approved night passes for your sector...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <div><i class="fa-solid fa-shield"></i> UNIGUARD SECURITY MANAGEMENT SYSTEM</div>
+                <div>UNIVERSITY OF COLOMBO, SRI LANKA</div>
+                <div>&copy; All rights reserved</div>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- MODAL: REVIEW ACCESS REQUEST -->
+    <div class="modal-overlay" id="reviewVehicleModal">
+        <div class="modal-box" style="max-width: 520px;">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-car"></i> Review Night Access Request</h3>
+                <button class="modal-close" onclick="closeReviewModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="modalReqId">
+
+                <div class="request-summary-box">
+                    <div class="summary-row"><span>Applicant:</span> <strong id="modalApplicant">---</strong></div>
+                    <div class="summary-row"><span>Category:</span> <strong id="modalCategory">---</strong></div>
+                    <div class="summary-row"><span>Plate Number:</span> <strong id="modalPlate"
+                            style="color: var(--primary-blue);">---</strong></div>
+                    <div class="summary-row"><span>Vehicle Model:</span> <strong id="modalModel">---</strong></div>
+                    <div class="summary-row"><span>Access Window:</span> <strong id="modalWindow">---</strong></div>
+                    <div class="summary-row"><span>Pass Expiry:</span> <strong id="modalExpiry" style="color: #b91c1c;">--- (Max 3 Days)</strong></div>
+                    <div class="summary-row"><span>Reason:</span>
+                        <p id="modalReason" class="text-muted">---</p>
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label>OIC Review Decision</label>
+                    <select id="modalDecisionSelect" class="form-control" onchange="toggleRemarksRequirement()">
+                        <option value="APPROVE">Approve Pass & Add to Gate DB</option>
+                        <option value="REJECT">Reject Application</option>
+                    </select>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label>Remarks / Instructions (Sent to Applicant & JSOs)</label>
+                    <textarea id="modalOicRemarks" class="form-control" rows="3"
+                        placeholder="Specify parking zone (e.g., Gate 2 Car Park) or reason for rejection..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeReviewModal()">Cancel</button>
+                <button class="btn-primary" onclick="submitVehicleDecision()"><i class="fa-solid fa-paper-plane"></i>
+                    Submit Decision</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../assets/js/common.js"></script>
+    <script src="../oic-notifications.js"></script>
+    <script src="nightVehicle.js"></script>
+<script>
+
+function updateGreeting() {
+  const elements = document.querySelectorAll(".welcome-hi");
+  if (!elements.length) return;
+  const hour = new Date().getHours();
+  let greetingText = "Good morning";
+  if (hour >= 12 && hour < 17) {
+    greetingText = "Good afternoon";
+  } else if (hour >= 17) {
+    greetingText = "Good evening";
+  }
+  elements.forEach((el) => {
+    const text = el.textContent || "";
+    const hasComma = text.trim().endsWith(",");
+    el.textContent = greetingText + (hasComma ? "," : "");
+  });
+}
+
+(function() { if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", updateGreeting); } else { updateGreeting(); } })();
+</script>
+</body>
+
+</html>

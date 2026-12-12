@@ -1,0 +1,4 @@
+/* FAQ Management Custom Page Styles */
+.modal-overlay.show {
+  display: flex !important;
+}

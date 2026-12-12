@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniGuard - Night Vehicle Pass Check</title>
+
+  <link rel="stylesheet" href="../../assets/css/common.css?v=2.1">
+  <link rel="stylesheet" href="styles.css?v=2.1">
+  <link rel="stylesheet" href="/Uniguard/FrontEnd/Member1/jso/jso-notifications.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand-header">
+        <div class="brand-logo">
+          <img src="../../images/logo.png" alt="UniGuard Logo" class="logopng">
+        </div>
+        <div class="brand-text">
+          <h2>UniGuard Security</h2>
+          <p>Junior Security Officer</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <span class="menu-label">JSO OPERATIONS</span>
+        <a href="../dashboard/index.html" class="nav-item"><i class="fa-solid fa-chart-line"></i> JSO Dashboard</a>
+        <a href="../myTasks/myTasks.html" class="nav-item"><i class="fa-solid fa-tasks"></i> My Tasks</a>
+        <a href="../scanBarcode/scanner.html" class="nav-item"><i class="fa-solid fa-barcode"></i> Scan Barcode</a>
+        <a href="../visitorEntry/visitorEntry.html" class="nav-item"><i class="fa-solid fa-id-card"></i> Visitor Entry</a>
+        <a href="nightVehicle.html" class="nav-item active"><i class="fa-solid fa-car-side"></i> Night Vehicle Entry</a>
+        <a href="../vehicleRecords/vehicleRecords.html" class="nav-item"><i class="fa-solid fa-clipboard-list"></i> Vehicle Records</a>
+        <a href="../lostFound/lostFound.html" class="nav-item"><i class="fa-solid fa-box"></i> Lost &amp; Found</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" data-href="/Uniguard/FrontEnd/Member1/jso/loginPage.html" onclick="handleJsoDirectLogout(event)"><i class="fa-solid fa-power-off"></i> LOGOUT</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-wrapper">
+
+      <!-- TOPBAR HEADER -->
+      <header class="topbar">
+        <div class="welcome-greet">
+          <div class="welcome-icon"><i class="fa-solid fa-sun"></i></div>
+          <div class="welcome-text">
+            <span class="welcome-hi">Good morning,</span>
+            <span class="welcome-name">L.</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="time-display">
+            <span id="current-time" class="time-text">--:--:-- PM</span>
+            <span id="current-date" class="date-text">-- ---- ----</span>
+          </div>
+
+          <div class="notification-wrapper">
+            <div class="notification-icon" id="notifBell">
+              <i class="fa-regular fa-bell"></i>
+              <span class="badge" id="notifBadge" style="display:none;">0</span>
+            </div>
+            <div class="notification-dropdown" id="notifDropdown">
+              <div class="notif-header">
+                <h4>Notifications</h4>
+                <a href="#" id="notifMarkRead">Mark all as read</a>
+              </div>
+              <div class="notif-list">
+                <div style="padding: 1.5rem; text-align: center; color: #94a3b8; font-size: 0.82rem;">
+                  Loading notifications...
+                </div>
+              </div>
+              <a href="/Uniguard/FrontEnd/Member1/jso/nightVehicle/nightVehicle.html" class="notif-footer">Check Night Vehicle Passes &rarr;</a>
+            </div>
+          </div>
+
+          <a href="../myprofile.html" class="user-profile-link">
+            <div class="user-profile">
+              <div class="avatar-initial">KP</div>
+              <div class="user-info">
+                <span class="user-name">K. L. Perera</span>
+                <span class="user-role">JUNIOR SECURITY OFFICER</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </header>
+
+      <div class="dashboard-content">
+
+        <!-- SIMPLE HEADER -->
+        <div class="nv-header">
+          <div>
+            <h1 class="nv-title">Night Vehicle Pass Check</h1>
+            <p class="nv-subtitle">Check whether a vehicle has a valid night pass for today (<span id="todayLabel">--</span>).</p>
+          </div>
+        </div>
+
+        <!-- CLEAN PASS VERIFICATION BAR -->
+        <section class="nv-check-panel">
+          <form class="nv-lookup-form" id="nvLookupForm" onsubmit="return false;">
+            <div class="nv-input-wrap">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input
+                type="text"
+                id="vehicleInput"
+                placeholder="Enter vehicle plate number or night pass code..."
+                autocomplete="off"
+              >
+            </div>
+            <button type="submit" class="btn-primary nv-check-btn" id="searchBtn">Check Pass</button>
+          </form>
+
+          <!-- SIMPLE YES / NO VERDICT FOR TODAY -->
+          <div class="nv-verdict" id="verdictPanel" style="display:none;">
+            <div class="nv-verdict-badge" id="verdictIcon"></div>
+            <div class="nv-verdict-body">
+              <div class="nv-verdict-headline">
+                <span class="nv-verdict-plate" id="verdictPlate">--</span>
+                <span class="nv-verdict-status" id="verdictStatus">--</span>
+              </div>
+              <p class="nv-verdict-detail" id="verdictDetail">--</p>
+            </div>
+            <button type="button" class="nv-btn-clear" id="clearResultBtn" title="Clear">&times;</button>
+          </div>
+        </section>
+
+        <!-- TODAY'S VALID NIGHT PASSES LIST -->
+        <section class="nv-panel">
+          <div class="nv-panel-head">
+            <h2>Valid Night Passes for Today</h2>
+            <span class="nv-count" id="todayPassesCount">0</span>
+          </div>
+          <div class="nv-list" id="todayPassesList">
+            <div class="nv-empty">Loading today's valid night passes...</div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <div>UNIGUARD SECURITY MANAGEMENT SYSTEM</div>
+        <div>UNIVERSITY OF COLOMBO, SRI LANKA</div>
+        <div>&copy; All rights reserved</div>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <script src="../../assets/js/common.js?v=2.1"></script>
+  <script src="nightVehicle.js?v=2.1"></script>
+  <script src="/Uniguard/FrontEnd/Member1/jso/jso-notifications.js"></script>
+</body>
+</html>

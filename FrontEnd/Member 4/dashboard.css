@@ -1,0 +1,7 @@
+/* Help Centre Dashboard Custom Page Styles */
+.quick-actions-grid button:hover {
+  border-color: var(--color-primary) !important;
+  background: var(--color-primary-light) !important;
+  transform: translateY(-2px);
+  transition: all 180ms ease;
+}

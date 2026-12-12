@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniGuard - My Profile (JSO)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/common.css">
+    <link rel="stylesheet" href="/Uniguard/FrontEnd/Member1/jso/jso-notifications.css">
+    <!-- SVG Icon Library (FontAwesome equivalent in native CSS/SVG) -->
+    <style>
+        :root {
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --bg-main: #f3f6fa;
+            --bg-sidebar: #ffffff;
+            --bg-card: #ffffff;
+            --primary-blue: #0088ff;
+            --primary-blue-hover: #0066cc;
+            --primary-light-blue: #eaf4ff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --text-faint: #94a3b8;
+            --border-color: #e2e8f0;
+            --accent-red: #ef4444;
+            --accent-red-hover: #fee2e2;
+            --accent-orange: #f59e0b;
+            --accent-green: #10b981;
+            --sidebar-width: 260px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-main);
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: var(--bg-sidebar);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1.5rem 1rem;
+            z-index: 100;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .brand-logo-circle {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #0f172a;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.8rem;
+        }
+
+        .brand-text h2 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .brand-text p {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            letter-spacing: 0.5px;
+        }
+
+        .menu-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-faint);
+            margin-bottom: 0.715rem;
+            display: block;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.75rem 1rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item:hover {
+            background: #f8fafc;
+            color: var(--primary-blue);
+        }
+
+        .nav-item.active {
+            background: var(--primary-light-blue);
+            color: var(--primary-blue);
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 1rem;
+        }
+
+        .sidebar-footer .btn-logout {
+            width: 100%;
+            padding: 0.75rem;
+            background: #eaf2ff;
+            border: none;
+            color: var(--primary-blue);
+            font-weight: 700;
+            font-size: 0.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: background 0.2s ease;
+        }
+
+        .sidebar-footer .btn-logout:hover {
+            background: #d6e7ff;
+        }
+
+        .main-wrapper {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            width: calc(100% - var(--sidebar-width));
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: var(--bg-main);
+            gap: 1rem;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: #e2e8f0;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            width: 320px;
+            gap: 0.5rem;
+        }
+
+        .search-bar input {
+            border: none;
+            background: transparent;
+            outline: none;
+            width: 100%;
+            font-size: 0.85rem;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .time-display {
+            display: flex;
+            flex-direction: column;
+            text-align: right;
+        }
+
+        .time-text {
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .date-text {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .notification-icon {
+            position: relative;
+            background: #e2e8f0;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .notification-icon .badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: var(--accent-red);
+            color: #ffffff;
+            font-size: 0.65rem;
+            font-weight: 700;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ===== Notification Dropdown (added) ===== */
+        .notification-wrapper { position: relative; }
+        .notification-dropdown {
+            display: none;
+            position: absolute;
+            top: 48px;
+            right: 0;
+            width: 340px;
+            max-width: 88vw;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+            border: 1px solid var(--border-color);
+            z-index: 1000;
+            overflow: hidden;
+        }
+        .notification-dropdown.open { display: block; }
+        .notif-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .notif-header h4 { font-size: 0.95rem; font-weight: 700; color: var(--text-dark); margin: 0; }
+        .notif-header a { font-size: 0.78rem; font-weight: 600; color: var(--primary-blue); text-decoration: none; cursor: pointer; }
+        .notif-header a:hover { text-decoration: underline; }
+        .notif-list { max-height: 320px; overflow-y: auto; }
+        .notif-item {
+            display: flex;
+            gap: 12px;
+            padding: 14px 18px;
+            border-bottom: 1px solid #f1f5f9;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+        .notif-item:last-child { border-bottom: none; }
+        .notif-item:hover { background: #f8fafc; }
+        .notif-item.unread { background: #eff6ff; }
+        .notif-item.unread:hover { background: #e0edff; }
+        .notif-icon {
+            width: 36px; height: 36px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.85rem; flex-shrink: 0;
+        }
+        .notif-icon.danger { background: #fee2e2; color: #ef4444; }
+        .notif-icon.warning { background: #fef3c7; color: #f59e0b; }
+        .notif-icon.info { background: #dbeafe; color: #2563eb; }
+        .notif-body { flex: 1; min-width: 0; }
+        .notif-title { font-size: 0.85rem; font-weight: 700; color: var(--text-dark); margin: 0 0 2px; }
+        .notif-desc { font-size: 0.78rem; color: var(--text-muted); margin: 0 0 4px; line-height: 1.4; }
+        .notif-time { font-size: 0.7rem; color: var(--text-faint); font-weight: 600; }
+        .notif-footer {
+            display: block; text-align: center; padding: 12px;
+            font-size: 0.8rem; font-weight: 700; color: var(--primary-blue);
+            text-decoration: none; border-top: 1px solid var(--border-color);
+            background: #f8fafc;
+        }
+        .notif-footer:hover { background: #eef2ff; }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .avatar-initial {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), #0f172a);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 800;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .user-role {
+            font-size: 0.6rem;
+            font-weight: 800;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            width: fit-content;
+        }
+
+        .dashboard-content {
+            padding: 1rem 2rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            flex: 1;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .page-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .section-desc {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 1.25rem;
+            align-items: start;
+        }
+
+        .profile-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Left Hero Card */
+        .hero-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .avatar-large {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), #0f172a);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            border: 3px solid #f1f5f9;
+        }
+
+        .status-badge {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 0.2rem 0.5rem;
+            border-radius: 12px;
+            text-transform: uppercase;
+            border: 2px solid #ffffff;
+            background: #d1fae5;
+            color: #047857;
+        }
+
+        .user-fullname {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .user-designation {
+            display: inline-block;
+            margin-top: 0.35rem;
+            font-size: 0.725rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            background: var(--primary-light-blue);
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+        }
+
+        .user-empid {
+            font-size: 0.75rem;
+            color: var(--text-faint);
+            margin-top: 0.4rem;
+            font-weight: 700;
+        }
+
+        .notice-box {
+            margin-top: 1.5rem;
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.85rem;
+            font-size: 0.725rem;
+            color: var(--text-muted);
+            display: flex;
+            gap: 0.5rem;
+            text-align: left;
+            line-height: 1.4;
+        }
+
+        /* Right Details Form Card */
+        .card-title-header {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .field-group label {
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .field-group input[readonly] {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            color: var(--text-dark);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.65rem 0.85rem;
+            border-radius: 6px;
+            cursor: not-allowed;
+            outline: none;
+            width: 100%;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--text-faint);
+            border-top: 1px solid var(--border-color);
+            background: var(--bg-main);
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            text-align: center;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main-wrapper {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                padding: 1rem;
+                flex-wrap: wrap;
+            }
+
+            .search-bar {
+                width: 100%;
+            }
+
+            .dashboard-content {
+                padding: 1rem;
+            }
+        }
+    
+/* =======================================================
+   UI REFRESH — header search removed, profile pattern
+   changed to a bordered dropdown-style pill, sidebar nav
+   updated with rounded active state + icon chips.
+   (No color values changed — reuses existing variables)
+   ======================================================= */
+.topbar .search-bar,
+.search-bar{ display:none !important; }
+
+.user-profile-link{
+  display:inline-flex;
+  align-items:center;
+  text-decoration:none;
+  gap:6px;
+}
+.user-profile-link::after{
+  content:"\25BE";
+  font-size:11px;
+  color:var(--text-faint);
+  margin-left:2px;
+}
+.user-profile{
+  display:flex;
+  flex-direction:row-reverse;
+  align-items:center;
+  gap:10px;
+  padding:6px 14px 6px 6px;
+  border:1px solid var(--border-color);
+  border-radius:999px;
+  background:var(--bg-main);
+  transition:background .15s ease, border-color .15s ease;
+}
+.user-profile-link:hover .user-profile{
+  border-color:var(--primary-blue);
+  background:var(--primary-light-blue);
+}
+.user-profile .avatar{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:2px solid var(--primary-blue);
+}
+.user-profile .user-info{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:3px;
+}
+.user-profile .user-name{
+  font-size:13px;
+}
+.user-profile .user-role{
+  font-size:9px;
+  letter-spacing:.4px;
+  padding:2px 8px;
+  border-radius:999px;
+  background:var(--primary-light-blue);
+  color:var(--primary-blue);
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+.user-profile .user-role::before{
+  content:"";
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:var(--primary-blue);
+}
+
+/* Sidebar nav pattern refresh */
+.nav-menu{
+  padding:6px 8px;
+}
+.nav-menu .nav-item{
+  margin:4px 4px;
+  padding:10px 12px;
+  border-radius:10px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.nav-menu .nav-item i{
+  width:26px;
+  height:26px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:8px;
+  background:var(--bg-main);
+  font-size:13px;
+  flex-shrink:0;
+}
+.nav-menu .nav-item:hover{
+  background:var(--primary-light-blue);
+}
+.nav-menu .nav-item:hover i{
+  background:#ffffff;
+}
+.nav-menu .nav-item.active{
+  background:var(--primary-light-blue);
+  color:var(--primary-blue);
+  font-weight:600;
+  border-left:3px solid var(--primary-blue);
+  padding-left:9px;
+}
+.nav-menu .nav-item.active i{
+  background:#ffffff;
+  color:var(--primary-blue);
+}
+.menu-label{
+  display:block;
+  margin:14px 12px 6px;
+  padding-top:10px;
+  border-top:1px solid var(--border-color);
+  font-size:10px;
+  letter-spacing:1px;
+}
+.menu-label:first-of-type{
+  border-top:none;
+  margin-top:6px;
+}
+
+    
+/* ===== Corner fix: move time/notif/profile cluster to the opposite (right) corner ===== */
+.topbar{
+  justify-content:flex-end !important;
+}
+
+    
+
+/* ======================================================
+   UI REFRESH ROUND 2 — fix right-side alignment after
+   removing the search bar, and repurpose that space with
+   a duty-status indicator instead of leaving it empty.
+   ====================================================== */
+.topbar-right{
+  margin-left:auto;
+}
+.duty-status{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 16px;
+  border:1px solid var(--border-color);
+  border-radius:999px;
+  background:var(--bg-main);
+}
+.duty-dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--accent-green);
+  flex-shrink:0;
+}
+.duty-text{
+  display:flex;
+  flex-direction:column;
+  line-height:1.25;
+}
+.duty-label{
+  font-size:12px;
+  font-weight:700;
+  color:var(--text-dark);
+}
+.duty-sub{
+  font-size:10px;
+  color:var(--text-muted);
+}
+
+    
+
+/* ======================================================
+   UI REFRESH ROUND 3 — swap duty-status for a personalized
+   welcome greeting (name pulled from that page's own profile).
+   ====================================================== */
+.welcome-greet{
+  display:flex;
+  flex-direction:column;
+  line-height:1.25;
+  padding-left:4px;
+}
+.welcome-hi{
+  font-size:11px;
+  color:var(--text-muted);
+  letter-spacing:.2px;
+}
+.welcome-name{
+  font-size:15px;
+  font-weight:700;
+  color:var(--text-dark);
+}
+
+    
+
+/* ======================================================
+   UI REFRESH ROUND 4 — restyle the welcome greeting with
+   an icon chip + accent-colored name instead of plain text.
+   ====================================================== */
+.welcome-greet{
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  gap:12px;
+  padding-left:0;
+}
+.welcome-icon{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:var(--primary-light-blue);
+  color:var(--primary-blue);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:15px;
+  flex-shrink:0;
+}
+.welcome-text{
+  display:flex;
+  flex-direction:column;
+  line-height:1.2;
+}
+.welcome-hi{
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.6px;
+  font-weight:700;
+  color:var(--text-muted);
+}
+.welcome-name{
+  font-size:17px;
+  font-weight:800;
+  color:var(--primary-blue);
+}
+
+    
+.welcome-greet {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.6rem !important;
+  flex-wrap: wrap !important;
+}
+
+/* Interactive Avatar Upload */
+.avatar-wrapper {
+  cursor: pointer;
+  display: inline-block;
+}
+.avatar-large {
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.avatar-wrapper:hover .avatar-large {
+  transform: scale(1.03);
+  box-shadow: 0 6px 18px rgba(0, 136, 255, 0.25);
+}
+.avatar-edit-badge {
+  position: absolute;
+  bottom: 2px;
+  left: 2px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--primary-blue);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+}
+.status-badge.inactive {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Profile Tabs */
+.profile-tabs {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 1.25rem;
+}
+.profile-tab {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.65rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: all 0.2s ease;
+  margin-bottom: -1px;
+}
+.profile-tab:hover:not(.active) {
+  color: var(--text-dark);
+}
+.profile-tab.active {
+  color: var(--primary-blue);
+  border-bottom-color: var(--primary-blue);
+}
+.tab-content {
+  display: none;
+}
+.tab-content.active {
+  display: block;
+}
+
+/* Editable Inputs & Password Field */
+.field-group input:not([readonly]) {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  color: var(--text-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.65rem 0.85rem;
+  border-radius: 6px;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field-group input:not([readonly]):focus {
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px rgba(0, 136, 255, 0.12);
+}
+.password-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.password-input-wrap input {
+  padding-right: 2.5rem !important;
+}
+.toggle-pw-btn {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+.toggle-pw-btn:hover {
+  color: var(--primary-blue);
+}
+.pw-hint {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* Alerts & Action Buttons */
+.form-alert {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  display: none;
+}
+.form-alert.success {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+.form-alert.error {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+.profile-save-row {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+.btn-primary-action {
+  background: var(--primary-blue);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 1.3rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+.btn-primary-action:hover:not(:disabled) {
+  background: var(--primary-blue-hover);
+  transform: translateY(-1px);
+}
+.btn-primary-action:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+@media (max-width: 640px) {
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div>
+                <div class="brand-header">
+                    <div class="brand-logo">
+                         <img src="../images/logo.png" alt="UniGuard Logo" class="logopng">
+                    </div>
+                    <div class="brand-text">
+                        <h2>UniGuard Security</h2>
+                        <p>Junior Security Officer</p>
+                    </div>
+                </div>
+
+                <nav class="nav-menu">
+                    <span class="menu-label">JSO OPERATIONS</span>
+                    <a href="dashboard/index.html" class="nav-item"><i class="fa-solid fa-chart-line"></i> JSO
+                        Dashboard</a>
+                    <a href="myTasks/myTasks.html" class="nav-item"><i class="fa-solid fa-tasks"></i> My Tasks</a>
+                    <a href="scanBarcode/scanner.html" class="nav-item"><i class="fa-solid fa-barcode"></i> Scan
+                        Barcode</a>
+                    <a href="visitorEntry/visitorEntry.html" class="nav-item"><i class="fa-solid fa-id-card"></i>
+                        Visitor
+                        Entry</a>
+                    <a href="nightVehicle/nightVehicle.html" class="nav-item"><i class="fa-solid fa-car-side"></i>
+                        Night Vehicle
+                        Entry</a>
+                    <a href="vehicleRecords/vehicleRecords.html" class="nav-item"><i class="fa-solid fa-clipboard-list"></i>
+                        Vehicle
+                        Records</a>
+                    <a href="lostFound/lostFound.html" class="nav-item"><i class="fa-solid fa-box"></i> Lost &amp; Found</a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout" id="logoutBtn" data-href="/Uniguard/FrontEnd/Member1/jso/loginPage.html" onclick="handleJsoDirectLogout(event)"><i class="fa-solid fa-power-off"></i> LOGOUT</button>
+            </div>
+        </aside>
+
+        <!-- MAIN WRAPPER -->
+        <main class="main-wrapper">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <div class="welcome-greet">
+          <div class="welcome-icon"><i class="fa-solid fa-sun"></i></div>
+          <div class="welcome-text">
+            <span class="welcome-hi">Good day,</span>
+            <span class="welcome-name" id="topbar-welcome-name">Officer</span>
+          </div>
+        </div>
+
+                <div class="topbar-right">
+                    <div class="time-display">
+                        <span id="current-time" class="time-text">--:--:-- PM</span>
+                        <span id="current-date" class="date-text">-- ---- ----</span>
+                    </div>
+
+                    <div class="notification-wrapper">
+                        <div class="notification-icon" id="notifBell">
+                            <i class="fa-regular fa-bell"></i>
+                            <span class="badge" id="notifBadge" style="display:none;">0</span>
+                        </div>
+                        <div class="notification-dropdown" id="notifDropdown">
+                            <div class="notif-header">
+                                <h4>Notifications</h4>
+                                <a href="#" id="notifMarkRead">Mark all as read</a>
+                            </div>
+                            <div class="notif-list">
+                                <div style="padding: 1.5rem; text-align: center; color: #94a3b8; font-size: 0.82rem;">
+                                    <i class="fa-solid fa-spinner fa-spin" style="margin-right: 6px;"></i> Loading notifications...
+                                </div>
+                            </div>
+                            <a href="/Uniguard/FrontEnd/Member1/jso/myTasks/myTasks.html" class="notif-footer">View Assigned Duties &rarr;</a>
+                        </div>
+                    </div>
+
+                    <a href="myprofile.html" class="user-profile-link">
+                        <div class="user-profile">
+                            <div class="avatar-initial" id="topbar-avatar">--</div>
+                            <div class="user-info">
+                                <span class="user-name" id="topbar-user-name">Loading...</span>
+                                <span class="user-role" id="topbar-user-role">JUNIOR SECURITY OFFICER</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </header>
+
+            <!-- CONTENT -->
+            <div class="dashboard-content">
+
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">My Profile</h1>
+                        <p class="section-desc">View your official UniGuard duty credentials, update contact info, and manage your account password.</p>
+                    </div>
+                </div>
+
+                <div class="profile-layout">
+
+                    <!-- LEFT: HERO PROFILE CARD -->
+                    <div class="profile-card hero-card">
+                        <div class="avatar-wrapper" id="avatarUploadTrigger" title="Click to upload profile photo">
+                            <div class="avatar-large" id="hero-avatar">--</div>
+                            <div class="avatar-edit-badge"><i class="fa-solid fa-camera"></i></div>
+                            <span class="status-badge" id="hero-status">ON DUTY</span>
+                        </div>
+                        <input type="file" id="avatarFileInput" accept="image/png, image/jpeg, image/jpg, image/webp, image/gif" hidden>
+
+                        <h2 class="user-fullname" id="hero-fullname">Loading...</h2>
+                        <span class="user-designation" id="hero-designation">Junior Security Officer (JSO)</span>
+                        <p class="user-empid" id="hero-empid">ID: --</p>
+
+                        <div class="notice-box">
+                            <span>🔒 <strong>Official Credentials Notice:</strong> Service ID, NIC, and sector assignment are managed by your CSO/OIC. You can update your photo, contact details, and password here.</span>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: TABS (OFFICIAL DETAILS & CHANGE PASSWORD) -->
+                    <div class="profile-card">
+                        <div class="profile-tabs">
+                            <button type="button" class="profile-tab active" data-tab="details">
+                                <i class="fa-solid fa-address-card"></i> Official &amp; Personal Details
+                            </button>
+                            <button type="button" class="profile-tab" data-tab="security">
+                                <i class="fa-solid fa-shield-halved"></i> Change Password
+                            </button>
+                        </div>
+
+                        <!-- TAB 1: DETAILS -->
+                        <div class="tab-content active" id="tab-details">
+                            <div class="form-alert" id="detailsAlert"></div>
+
+                            <form id="jsoDetailsForm">
+                                <div class="info-grid">
+                                    <div class="field-group">
+                                        <label>Full Name</label>
+                                        <input type="text" id="jso-fullname" value="" placeholder="Loading..." readonly>
+                                    </div>
+
+                                    <div class="field-group">
+                                        <label>Officer Service ID</label>
+                                        <input type="text" id="jso-service-id" value="" placeholder="--" readonly>
+                                    </div>
+
+                                    <div class="field-group">
+                                        <label>NIC Number</label>
+                                        <input type="text" id="jso-nic" value="" placeholder="--" readonly>
+                                    </div>
+
+                                    <div class="field-group">
+                                        <label>Assigned Gate / Sector</label>
+                                        <input type="text" id="jso-sector" value="" placeholder="--" readonly>
+                                    </div>
+
+                                    <div class="field-group">
+                                        <label>Reporting Officer (OIC)</label>
+                                        <input type="text" id="jso-oic" value="" placeholder="--" readonly>
+                                    </div>
+
+                                    <div class="field-group">
+                                        <label>Date Joined System</label>
+                                        <input type="text" id="jso-joined" value="" placeholder="--" readonly>
+                                    </div>
+
+                                    <div class="field-group">
+                                        <label for="jso-email">Official Email</label>
+                                        <input type="email" id="jso-email" value="" placeholder="officer@uniguard.cmb.ac.lk" required>
+                                    </div>
+
+                                    <div class="field-group">
+                                        <label for="jso-phone">Contact Phone Number</label>
+                                        <input type="tel" id="jso-phone" value="" placeholder="e.g. 077 123 4567">
+                                    </div>
+                                </div>
+
+                                <div class="profile-save-row">
+                                    <button type="submit" class="btn-primary-action" id="btnSaveDetails">
+                                        <i class="fa-solid fa-floppy-disk"></i> Save Contact Details
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- TAB 2: CHANGE PASSWORD -->
+                        <div class="tab-content" id="tab-security">
+                            <div class="form-alert" id="passwordAlert"></div>
+
+                            <form id="jsoPasswordForm" autocomplete="off">
+                                <div class="info-grid">
+                                    <div class="field-group" style="grid-column: 1 / -1;">
+                                        <label for="currentPassword">Current (Old) Password <span style="color:#ef4444;">*</span></label>
+                                        <div class="password-input-wrap">
+                                            <input type="password" id="currentPassword" required placeholder="Enter your current password" autocomplete="current-password">
+                                            <button type="button" class="toggle-pw-btn" data-target="currentPassword" aria-label="Toggle current password visibility">
+                                                <i class="fa-regular fa-eye"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="field-group">
+                                        <label for="newPassword">New Password <span style="color:#ef4444;">*</span></label>
+                                        <div class="password-input-wrap">
+                                            <input type="password" id="newPassword" required minlength="8" placeholder="Minimum 8 characters" autocomplete="new-password">
+                                            <button type="button" class="toggle-pw-btn" data-target="newPassword" aria-label="Toggle new password visibility">
+                                                <i class="fa-regular fa-eye"></i>
+                                            </button>
+                                        </div>
+                                        <span class="pw-hint">Must be at least 8 characters and different from your old password.</span>
+                                    </div>
+
+                                    <div class="field-group">
+                                        <label for="confirmPassword">Confirm New Password <span style="color:#ef4444;">*</span></label>
+                                        <div class="password-input-wrap">
+                                            <input type="password" id="confirmPassword" required minlength="8" placeholder="Re-enter new password" autocomplete="new-password">
+                                            <button type="button" class="toggle-pw-btn" data-target="confirmPassword" aria-label="Toggle confirm password visibility">
+                                                <i class="fa-regular fa-eye"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="profile-save-row">
+                                    <button type="submit" class="btn-primary-action" id="btnUpdatePassword">
+                                        <i class="fa-solid fa-key"></i> Verify &amp; Update Password
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <div>UNIGUARD SECURITY MANAGEMENT SYSTEM</div>
+                <div>UNIVERSITY OF COLOMBO, SRI LANKA</div>
+                <div>&copy; All rights reserved</div>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Logout handler
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', async (e) => {
+                    e.preventDefault();
+                    if (confirm('Are you sure you want to log out of UniGuard?')) {
+                        try { await fetch('/Uniguard/BackEnd/index.php?action=logout', { method: 'POST' }); } catch (err) {}
+                        sessionStorage.removeItem('uniguard_user');
+                        localStorage.removeItem('uniguard_user');
+                        sessionStorage.clear();
+                        window.location.href = '/Uniguard/FrontEnd/Member1/jso/loginPage.html';
+                    }
+                });
+            }
+        });
+    </script>
+<script src="../../auth.js?v=2.1"></script>
+<script src="../assets/js/common.js?v=2.1"></script>
+<script src="/Uniguard/FrontEnd/Member1/jso/jso-notifications.js"></script>
+<script src="myprofile.js?v=1.0"></script>
+</body>
+
+</html>

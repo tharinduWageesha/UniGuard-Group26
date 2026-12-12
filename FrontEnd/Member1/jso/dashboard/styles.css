@@ -1,0 +1,368 @@
+/* JSO Dashboard — page-specific styles only.
+   Layout, cards, tables, charts etc. are all in
+   ../../assets/css/common.css */
+
+.chart-container {
+  position: relative;
+  height: 240px;
+  width: 100%;
+}
+
+.chart-container.donut-container {
+  height: 210px;
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.quick-action-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 1.1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--text-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.quick-action-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-blue);
+  box-shadow: 0 6px 14px rgba(0, 136, 255, 0.12);
+}
+
+.quick-action-card i,
+.quick-action-card .icon-svg {
+  width: 2rem;
+  height: 2rem;
+  color: var(--primary-blue);
+}
+
+
+/* ===== Notification Dropdown (added) ===== */
+.notification-wrapper { position: relative; }
+.notification-dropdown {
+  display: none;
+  position: absolute;
+  top: 48px;
+  right: 0;
+  width: 340px;
+  max-width: 88vw;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+  border: 1px solid #e2e8f0;
+  z-index: 1000;
+  overflow: hidden;
+}
+.notification-dropdown.open { display: block; }
+.notif-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.notif-header h4 { font-size: 0.95rem; font-weight: 700; color: #1e293b; margin: 0; }
+.notif-header a { font-size: 0.78rem; font-weight: 600; color: #2563eb; text-decoration: none; cursor: pointer; }
+.notif-header a:hover { text-decoration: underline; }
+.notif-list { max-height: 320px; overflow-y: auto; }
+.notif-item {
+  display: flex;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #f1f5f9;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.notif-item:last-child { border-bottom: none; }
+.notif-item:hover { background: #f8fafc; }
+.notif-item.unread { background: #eff6ff; }
+.notif-item.unread:hover { background: #e0edff; }
+.notif-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem; flex-shrink: 0;
+}
+.notif-icon.danger { background: #fee2e2; color: #ef4444; }
+.notif-icon.warning { background: #fef3c7; color: #f59e0b; }
+.notif-icon.info { background: #dbeafe; color: #2563eb; }
+.notif-body { flex: 1; min-width: 0; }
+.notif-title { font-size: 0.85rem; font-weight: 700; color: #1e293b; margin: 0 0 2px; }
+.notif-desc { font-size: 0.78rem; color: #64748b; margin: 0 0 4px; line-height: 1.4; }
+.notif-time { font-size: 0.7rem; color: #94a3b8; font-weight: 600; }
+.notif-footer {
+  display: block; text-align: center; padding: 12px;
+  font-size: 0.8rem; font-weight: 700; color: #2563eb;
+  text-decoration: none; border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+.notif-footer:hover { background: #eef2ff; }
+
+
+/* ===== Logout button recolor: red -> blue (added) ===== */
+.sidebar-footer .btn-logout,
+.btn-logout {
+  background: #eaf2ff !important;
+  color: #2563eb !important;
+}
+.sidebar-footer .btn-logout:hover,
+.btn-logout:hover {
+  background: #d6e7ff !important;
+  color: #1d4ed8 !important;
+}
+
+/* =======================================================
+   UI REFRESH — header search removed, profile pattern
+   changed to a bordered dropdown-style pill, sidebar nav
+   updated with rounded active state + icon chips.
+   (No color values changed — reuses existing variables)
+   ======================================================= */
+.topbar .search-bar,
+.search-bar{ display:none !important; }
+
+.user-profile-link{
+  display:inline-flex;
+  align-items:center;
+  text-decoration:none;
+  gap:6px;
+}
+.user-profile-link::after{
+  content:"\25BE";
+  font-size:11px;
+  color:var(--text-faint);
+  margin-left:2px;
+}
+.user-profile{
+  display:flex;
+  flex-direction:row-reverse;
+  align-items:center;
+  gap:10px;
+  padding:6px 14px 6px 6px;
+  border:1px solid var(--border-color);
+  border-radius:999px;
+  background:var(--bg-main);
+  transition:background .15s ease, border-color .15s ease;
+}
+.user-profile-link:hover .user-profile{
+  border-color:var(--primary-blue);
+  background:var(--primary-light-blue);
+}
+.user-profile .avatar{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:2px solid var(--primary-blue);
+}
+.user-profile .user-info{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:3px;
+}
+.user-profile .user-name{
+  font-size:13px;
+}
+.user-profile .user-role{
+  font-size:9px;
+  letter-spacing:.4px;
+  padding:2px 8px;
+  border-radius:999px;
+  background:var(--primary-light-blue);
+  color:var(--primary-blue);
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+.user-profile .user-role::before{
+  content:"";
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:var(--primary-blue);
+}
+
+/* Sidebar nav pattern refresh */
+.nav-menu{
+  padding:6px 8px;
+}
+.nav-menu .nav-item{
+  margin:4px 4px;
+  padding:10px 12px;
+  border-radius:10px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.nav-menu .nav-item i{
+  width:26px;
+  height:26px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:8px;
+  background:var(--bg-main);
+  font-size:13px;
+  flex-shrink:0;
+}
+.nav-menu .nav-item:hover{
+  background:var(--primary-light-blue);
+}
+.nav-menu .nav-item:hover i{
+  background:#ffffff;
+}
+.nav-menu .nav-item.active{
+  background:var(--primary-light-blue);
+  color:var(--primary-blue);
+  font-weight:600;
+  border-left:3px solid var(--primary-blue);
+  padding-left:9px;
+}
+.nav-menu .nav-item.active i{
+  background:#ffffff;
+  color:var(--primary-blue);
+}
+.menu-label{
+  display:block;
+  margin:14px 12px 6px;
+  padding-top:10px;
+  border-top:1px solid var(--border-color);
+  font-size:10px;
+  letter-spacing:1px;
+}
+.menu-label:first-of-type{
+  border-top:none;
+  margin-top:6px;
+}
+
+/* ===== Corner fix: move time/notif/profile cluster to the opposite (right) corner ===== */
+.topbar{
+  justify-content:flex-end !important;
+}
+
+
+/* ======================================================
+   UI REFRESH ROUND 2 — fix right-side alignment after
+   removing the search bar, and repurpose that space with
+   a duty-status indicator instead of leaving it empty.
+   ====================================================== */
+.topbar-right{
+  margin-left:auto;
+}
+.duty-status{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 16px;
+  border:1px solid var(--border-color);
+  border-radius:999px;
+  background:var(--bg-main);
+}
+.duty-dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--accent-green);
+  flex-shrink:0;
+}
+.duty-text{
+  display:flex;
+  flex-direction:column;
+  line-height:1.25;
+}
+.duty-label{
+  font-size:12px;
+  font-weight:700;
+  color:var(--text-dark);
+}
+.duty-sub{
+  font-size:10px;
+  color:var(--text-muted);
+}
+
+
+/* ======================================================
+   UI REFRESH ROUND 3 — swap duty-status for a personalized
+   welcome greeting (name pulled from that page's own profile).
+   ====================================================== */
+.welcome-greet{
+  display:flex;
+  flex-direction:column;
+  line-height:1.25;
+  padding-left:4px;
+}
+.welcome-hi{
+  font-size:11px;
+  color:var(--text-muted);
+  letter-spacing:.2px;
+}
+.welcome-name{
+  font-size:15px;
+  font-weight:700;
+  color:var(--text-dark);
+}
+
+
+/* ======================================================
+   UI REFRESH ROUND 4 — restyle the welcome greeting with
+   an icon chip + accent-colored name instead of plain text.
+   ====================================================== */
+.welcome-greet{
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  gap:12px;
+  padding-left:0;
+}
+.welcome-icon{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:var(--primary-light-blue);
+  color:var(--primary-blue);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:15px;
+  flex-shrink:0;
+}
+.welcome-text{
+  display:flex;
+  flex-direction:column;
+  line-height:1.2;
+}
+.welcome-hi{
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.6px;
+  font-weight:700;
+  color:var(--text-muted);
+}
+.welcome-name{
+  font-size:17px;
+  font-weight:800;
+  color:var(--primary-blue);
+}
+
+
+/* ----------------------------------------------------------
+   OFFICER ACTIVE STATUS PICKER (CSO / OIC / JSO)
+   ---------------------------------------------------------- */
+.welcome-greet {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.6rem !important;
+  flex-wrap: wrap !important;
+}

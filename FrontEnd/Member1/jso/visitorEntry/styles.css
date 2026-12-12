@@ -1,0 +1,1126 @@
+/* JSO Visitor Entry — page-specific styles */
+
+#lookupZone .form-group {
+  margin-top: 0.25rem;
+}
+
+#lookupZone .btn-primary {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ===== Notification Dropdown (added) ===== */
+.notification-wrapper { position: relative; }
+.notification-dropdown {
+  display: none;
+  position: absolute;
+  top: 48px;
+  right: 0;
+  width: 340px;
+  max-width: 88vw;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+  border: 1px solid #e2e8f0;
+  z-index: 1000;
+  overflow: hidden;
+}
+.notification-dropdown.open { display: block; }
+.notif-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.notif-header h4 { font-size: 0.95rem; font-weight: 700; color: #1e293b; margin: 0; }
+.notif-header a { font-size: 0.78rem; font-weight: 600; color: #2563eb; text-decoration: none; cursor: pointer; }
+.notif-header a:hover { text-decoration: underline; }
+.notif-list { max-height: 320px; overflow-y: auto; }
+.notif-item {
+  display: flex;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #f1f5f9;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.notif-item:last-child { border-bottom: none; }
+.notif-item:hover { background: #f8fafc; }
+.notif-item.unread { background: #eff6ff; }
+.notif-item.unread:hover { background: #e0edff; }
+.notif-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem; flex-shrink: 0;
+}
+.notif-icon.danger { background: #fee2e2; color: #ef4444; }
+.notif-icon.warning { background: #fef3c7; color: #f59e0b; }
+.notif-icon.info { background: #dbeafe; color: #2563eb; }
+.notif-body { flex: 1; min-width: 0; }
+.notif-title { font-size: 0.85rem; font-weight: 700; color: #1e293b; margin: 0 0 2px; }
+.notif-desc { font-size: 0.78rem; color: #64748b; margin: 0 0 4px; line-height: 1.4; }
+.notif-time { font-size: 0.7rem; color: #94a3b8; font-weight: 600; }
+.notif-footer {
+  display: block; text-align: center; padding: 12px;
+  font-size: 0.8rem; font-weight: 700; color: #2563eb;
+  text-decoration: none; border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+.notif-footer:hover { background: #eef2ff; }
+
+
+/* ===== Logout button recolor: red -> blue (added) ===== */
+.sidebar-footer .btn-logout,
+.btn-logout {
+  background: #eaf2ff !important;
+  color: #2563eb !important;
+}
+.sidebar-footer .btn-logout:hover,
+.btn-logout:hover {
+  background: #d6e7ff !important;
+  color: #1d4ed8 !important;
+}
+
+/* =======================================================
+   UI REFRESH — header search removed, profile pattern
+   changed to a bordered dropdown-style pill, sidebar nav
+   updated with rounded active state + icon chips.
+   (No color values changed — reuses existing variables)
+   ======================================================= */
+.topbar .search-bar,
+.search-bar{ display:none !important; }
+
+.user-profile-link{
+  display:inline-flex;
+  align-items:center;
+  text-decoration:none;
+  gap:6px;
+}
+.user-profile-link::after{
+  content:"\25BE";
+  font-size:11px;
+  color:var(--text-faint);
+  margin-left:2px;
+}
+.user-profile{
+  display:flex;
+  flex-direction:row-reverse;
+  align-items:center;
+  gap:10px;
+  padding:6px 14px 6px 6px;
+  border:1px solid var(--border-color);
+  border-radius:999px;
+  background:var(--bg-main);
+  transition:background .15s ease, border-color .15s ease;
+}
+.user-profile-link:hover .user-profile{
+  border-color:var(--primary-blue);
+  background:var(--primary-light-blue);
+}
+.user-profile .avatar{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:2px solid var(--primary-blue);
+}
+.user-profile .user-info{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:3px;
+}
+.user-profile .user-name{
+  font-size:13px;
+}
+.user-profile .user-role{
+  font-size:9px;
+  letter-spacing:.4px;
+  padding:2px 8px;
+  border-radius:999px;
+  background:var(--primary-light-blue);
+  color:var(--primary-blue);
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+.user-profile .user-role::before{
+  content:"";
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:var(--primary-blue);
+}
+
+/* Sidebar nav pattern refresh */
+.nav-menu{
+  padding:6px 8px;
+}
+.nav-menu .nav-item{
+  margin:4px 4px;
+  padding:10px 12px;
+  border-radius:10px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.nav-menu .nav-item i{
+  width:26px;
+  height:26px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:8px;
+  background:var(--bg-main);
+  font-size:13px;
+  flex-shrink:0;
+}
+.nav-menu .nav-item:hover{
+  background:var(--primary-light-blue);
+}
+.nav-menu .nav-item:hover i{
+  background:#ffffff;
+}
+.nav-menu .nav-item.active{
+  background:var(--primary-light-blue);
+  color:var(--primary-blue);
+  font-weight:600;
+  border-left:3px solid var(--primary-blue);
+  padding-left:9px;
+}
+.nav-menu .nav-item.active i{
+  background:#ffffff;
+  color:var(--primary-blue);
+}
+.menu-label{
+  display:block;
+  margin:14px 12px 6px;
+  padding-top:10px;
+  border-top:1px solid var(--border-color);
+  font-size:10px;
+  letter-spacing:1px;
+}
+.menu-label:first-of-type{
+  border-top:none;
+  margin-top:6px;
+}
+
+/* ===== Corner fix: move time/notif/profile cluster to the opposite (right) corner ===== */
+.topbar{
+  justify-content:flex-end !important;
+}
+
+
+/* ======================================================
+   UI REFRESH ROUND 2 — fix right-side alignment after
+   removing the search bar, and repurpose that space with
+   a duty-status indicator instead of leaving it empty.
+   ====================================================== */
+.topbar-right{
+  margin-left:auto;
+}
+.duty-status{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 16px;
+  border:1px solid var(--border-color);
+  border-radius:999px;
+  background:var(--bg-main);
+}
+.duty-dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--accent-green);
+  flex-shrink:0;
+}
+.duty-text{
+  display:flex;
+  flex-direction:column;
+  line-height:1.25;
+}
+.duty-label{
+  font-size:12px;
+  font-weight:700;
+  color:var(--text-dark);
+}
+.duty-sub{
+  font-size:10px;
+  color:var(--text-muted);
+}
+
+
+/* ======================================================
+   UI REFRESH ROUND 3 — swap duty-status for a personalized
+   welcome greeting (name pulled from that page's own profile).
+   ====================================================== */
+.welcome-greet{
+  display:flex;
+  flex-direction:column;
+  line-height:1.25;
+  padding-left:4px;
+}
+.welcome-hi{
+  font-size:11px;
+  color:var(--text-muted);
+  letter-spacing:.2px;
+}
+.welcome-name{
+  font-size:15px;
+  font-weight:700;
+  color:var(--text-dark);
+}
+
+
+/* ======================================================
+   UI REFRESH ROUND 4 — restyle the welcome greeting with
+   an icon chip + accent-colored name instead of plain text.
+   ====================================================== */
+.welcome-greet{
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  gap:12px;
+  padding-left:0;
+}
+.welcome-icon{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:var(--primary-light-blue);
+  color:var(--primary-blue);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:15px;
+  flex-shrink:0;
+}
+.welcome-text{
+  display:flex;
+  flex-direction:column;
+  line-height:1.2;
+}
+.welcome-hi{
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.6px;
+  font-weight:700;
+  color:var(--text-muted);
+}
+.welcome-name{
+  font-size:17px;
+  font-weight:800;
+  color:var(--primary-blue);
+}
+
+
+/* ----------------------------------------------------------
+   OFFICER ACTIVE STATUS PICKER (CSO / OIC / JSO)
+   ---------------------------------------------------------- */
+.welcome-greet {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.6rem !important;
+  flex-wrap: wrap !important;
+}
+
+/* ==========================================================
+   JSO VISITOR ENTRY & GATE CLEARANCE COMPONENT STYLES
+   ========================================================== */
+
+/* Topbar Gate Selector */
+.gate-selector-wrapper {
+  background: #0f172a;
+  color: #ffffff;
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid #334155;
+  margin-right: auto;
+}
+
+.gate-icon {
+  color: #38bdf8;
+  font-size: 0.95rem;
+}
+
+.gate-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #94a3b8;
+  letter-spacing: 0.5px;
+}
+
+.gate-dropdown {
+  background: #1e293b;
+  color: #ffffff;
+  border: 1px solid #475569;
+  padding: 0.25rem 0.5rem;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+}
+
+.gate-dropdown:focus {
+  border-color: #38bdf8;
+}
+
+/* Page Header */
+.page-header-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  padding: 1.15rem 1.5rem;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.page-header-card .header-titles h1 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.page-header-card .header-titles p {
+  font-size: 0.825rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.active-gate-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.825rem;
+}
+
+.active-gate-badge i {
+  color: #2563eb;
+  font-size: 0.95rem;
+}
+
+.active-gate-badge span {
+  color: #64748b;
+  font-weight: 600;
+}
+
+.active-gate-badge strong {
+  color: #1e3a8a;
+  font-weight: 800;
+}
+
+/* KPI Statistics Grid */
+.visitor-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 992px) {
+  .visitor-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .visitor-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.v-stat-card {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.v-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.v-stat-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.v-stat-icon.inside {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.v-stat-icon.entries {
+  background: #ecfdf5;
+  color: #10b981;
+}
+
+.v-stat-icon.exits {
+  background: #fffbeb;
+  color: #f59e0b;
+}
+
+.v-stat-icon.passes {
+  background: #f5f3ff;
+  color: #8b5cf6;
+}
+
+.v-stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.v-stat-value {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.1;
+}
+
+.v-stat-label {
+  font-size: 0.775rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-top: 0.2rem;
+}
+
+/* Side-by-Side Grid */
+.visitor-main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 1.25rem;
+  align-items: stretch;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 992px) {
+  .visitor-main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Card Styling */
+.v-card {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+}
+
+.v-card:hover {
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+}
+
+.v-card.lookup-card {
+  border-top: 3.5px solid #2563eb;
+}
+
+.v-card.details-card {
+  border-top: 3.5px solid #10b981;
+}
+
+.v-card.details-card.state-denied {
+  border-top-color: #ef4444;
+}
+
+.v-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 1.25rem;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.v-card-header h3 {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.v-card-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Lookup Form */
+.lookup-form-group {
+  margin-bottom: 1rem;
+}
+
+.lookup-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.lookup-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.lookup-input-wrap i {
+  position: absolute;
+  left: 1rem;
+  color: #94a3b8;
+  font-size: 1rem;
+}
+
+.lookup-input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.6rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #0f172a;
+  background: #f8fafc;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.lookup-input:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.lookup-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.btn-lookup-verify {
+  flex: 2;
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 1.2rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: background 0.15s ease;
+}
+
+.btn-lookup-verify:hover {
+  background: #1d4ed8;
+}
+
+.btn-lookup-clear {
+  flex: 1;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition: all 0.15s ease;
+}
+
+.btn-lookup-clear:hover {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+/* Policy Guidelines Card */
+.policy-guidelines-box {
+  margin-top: 1.25rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+}
+
+.policy-guidelines-box h4 {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #334155;
+  margin: 0 0 0.5rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-transform: uppercase;
+}
+
+.policy-guidelines-box ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.775rem;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.policy-guidelines-box li {
+  margin-bottom: 0.25rem;
+}
+
+/* Status Badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.status-badge.ready {
+  background: #f1f5f9;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
+}
+
+.status-badge.authorized {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.status-badge.denied {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+/* Empty State */
+.empty-verification-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  color: #64748b;
+  min-height: 280px;
+}
+
+.empty-icon-wrap {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  color: #94a3b8;
+  margin-bottom: 1rem;
+}
+
+.empty-verification-state h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #334155;
+  margin: 0 0 0.4rem 0;
+}
+
+.empty-verification-state p {
+  font-size: 0.825rem;
+  color: #64748b;
+  max-width: 380px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Verification Result Container */
+.verification-loaded-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Alert Banner */
+.clearance-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.clearance-banner.authorized {
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  color: #065f46;
+}
+
+.clearance-banner.denied {
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #991b1b;
+}
+
+.clearance-banner i {
+  font-size: 1.2rem;
+  margin-top: 0.1rem;
+}
+
+.clearance-banner-text strong {
+  display: block;
+  font-weight: 800;
+  margin-bottom: 0.15rem;
+}
+
+/* Visitor Profile Card Header */
+.v-profile-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.v-avatar-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.v-avatar-circle.denied-avatar {
+  background: #ef4444;
+}
+
+.v-meta-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1;
+}
+
+.v-meta-name {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.v-badges-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.badge-ref-id {
+  background: #f1f5f9;
+  color: #1e293b;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid #cbd5e1;
+}
+
+.badge-status-pill {
+  font-size: 0.725rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+}
+
+.badge-status-pill.pass-issued {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.badge-status-pill.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge-status-pill.rejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* Details Grid */
+.v-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem 1rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+}
+
+@media (max-width: 576px) {
+  .v-details-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.v-detail-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.v-detail-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 0.15rem;
+}
+
+.v-detail-val {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1e293b;
+  word-break: break-word;
+}
+
+/* Movement Action Buttons */
+.movement-action-row {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.btn-move-action {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.15s ease;
+}
+
+.btn-move-entry {
+  background: #10b981;
+  color: #ffffff;
+}
+
+.btn-move-entry:hover:not(:disabled) {
+  background: #059669;
+}
+
+.btn-move-exit {
+  background: #f59e0b;
+  color: #ffffff;
+}
+
+.btn-move-exit:hover:not(:disabled) {
+  background: #d97706;
+}
+
+/* Disabled Button state */
+.btn-disabled,
+.btn-move-action:disabled {
+  background: #e2e8f0 !important;
+  color: #94a3b8 !important;
+  border: 1px solid #cbd5e1 !important;
+  cursor: not-allowed !important;
+  opacity: 0.65;
+  box-shadow: none !important;
+}
+
+/* Action restriction hint */
+.action-rule-hint {
+  font-size: 0.75rem;
+  color: #64748b;
+  text-align: center;
+  margin-top: -0.25rem;
+  font-weight: 600;
+}
+
+/* Today's Visitor Movements Table Section */
+.visitor-log-section {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+}
+
+.table-header-custom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1rem 1.25rem;
+  border-bottom: 1px solid #e2e8f0;
+  background: #ffffff;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.table-title-group h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.table-title-group p {
+  font-size: 0.785rem;
+  color: #64748b;
+  margin: 0.2rem 0 0 0;
+}
+
+.search-box-custom {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-box-custom i.fa-magnifying-glass {
+  position: absolute;
+  left: 0.85rem;
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+.search-input-custom {
+  padding: 0.5rem 2.2rem 0.5rem 2.2rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.825rem;
+  font-weight: 600;
+  background: #f8fafc;
+  width: 250px;
+  outline: none;
+  transition: all 0.15s ease;
+}
+
+.search-input-custom:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+.btn-clear-search {
+  position: absolute;
+  right: 0.5rem;
+  background: none;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 0.2rem;
+  font-size: 0.8rem;
+}
+
+.btn-clear-search:hover {
+  color: #0f172a;
+}
+
+.table-indicator-bar {
+  padding: 0.5rem 1.25rem;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.table-indicator-bar strong {
+  color: #2563eb;
+}
+
+/* Movement Action Pills */
+.movement-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.movement-pill.entry {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.movement-pill.exit {
+  background: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+

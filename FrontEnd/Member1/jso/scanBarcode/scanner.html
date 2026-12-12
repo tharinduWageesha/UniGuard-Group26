@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniGuard - JSO Barcode & Vehicle Scanner</title>
+
+  <!-- Common & FontAwesome Styles -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../../assets/css/common.css">
+  <link rel="stylesheet" href="styles.css?v=2.7">
+  <link rel="stylesheet" href="/Uniguard/FrontEnd/Member1/jso/jso-notifications.css">
+</head>
+<body>
+  <div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand-header">
+        <div class="brand-logo">
+          <img src="../../images/logo.png" alt="UniGuard Logo" class="logopng">
+        </div>
+        <div class="brand-text">
+          <h2>UniGuard Security</h2>
+          <p>Junior Security Officer</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <span class="menu-label">JSO OPERATIONS</span>
+        <a href="../dashboard/index.html" class="nav-item"><i class="fa-solid fa-chart-line"></i> JSO Dashboard</a>
+        <a href="../myTasks/myTasks.html" class="nav-item"><i class="fa-solid fa-tasks"></i> My Tasks</a>
+        <a href="scanner.html" class="nav-item active"><i class="fa-solid fa-barcode"></i> Scan Barcode</a>
+        <a href="../visitorEntry/visitorEntry.html" class="nav-item"><i class="fa-solid fa-id-card"></i> Visitor Entry</a>
+        <a href="../nightVehicle/nightVehicle.html" class="nav-item"><i class="fa-solid fa-car-side"></i> Night Vehicle Entry</a>
+        <a href="../vehicleRecords/vehicleRecords.html" class="nav-item"><i class="fa-solid fa-clipboard-list"></i> Vehicle Records</a>
+        <a href="../lostFound/lostFound.html" class="nav-item"><i class="fa-solid fa-box"></i> Lost &amp; Found</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" data-href="/Uniguard/FrontEnd/Member1/jso/loginPage.html" onclick="handleJsoDirectLogout(event)"><i class="fa-solid fa-power-off"></i> LOGOUT</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-wrapper">
+
+      <!-- TOPBAR HEADER -->
+      <header class="topbar">
+        <!-- GATE SELECTION IN TOPBAR -->
+        <div class="gate-selector-wrapper">
+          <i class="fa-solid fa-torii-gate gate-icon"></i>
+          <label for="gateSelect" class="gate-label">ACTIVE GATE:</label>
+          <select id="gateSelect" class="gate-dropdown">
+            <option value="Gate 01 - Main Entrance" selected>Gate 01 - Main Entrance</option>
+            <option value="Gate 02 - Science Faculty Gate">Gate 02 - Science Faculty Gate</option>
+            <option value="Gate 03 - Arts Block Gate">Gate 03 - Arts Block Gate</option>
+            <option value="Gate 04 - UCSC Gate">Gate 04 - UCSC Gate</option>
+          </select>
+        </div>
+
+        <div class="topbar-right">
+          <div class="time-display">
+            <span id="current-time" class="time-text">--:--:-- PM</span>
+            <span id="current-date" class="date-text">-- ---- ----</span>
+          </div>
+
+          <div class="notification-wrapper">
+            <div class="notification-icon" id="notifBell">
+              <i class="fa-regular fa-bell"></i>
+              <span class="badge" id="notifBadge" style="display:none;">0</span>
+            </div>
+            <div class="notification-dropdown" id="notifDropdown">
+              <div class="notif-header">
+                <h4>Notifications</h4>
+                <a href="#" id="notifMarkRead">Mark all as read</a>
+              </div>
+              <div class="notif-list">
+                <div style="padding: 1.5rem; text-align: center; color: #94a3b8; font-size: 0.82rem;">
+                  <i class="fa-solid fa-spinner fa-spin" style="margin-right: 6px;"></i> Loading notifications...
+                </div>
+              </div>
+              <a href="/Uniguard/FrontEnd/Member1/jso/myTasks/myTasks.html" class="notif-footer">View Assigned Duties &rarr;</a>
+            </div>
+          </div>
+
+          <a href="../myprofile.html" class="user-profile-link">
+            <div class="user-profile">
+              <div class="avatar-initial">KP</div>
+              <div class="user-info">
+                <span class="user-name">K. L. Perera</span>
+                <span class="user-role">JUNIOR SECURITY OFFICER</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </header>
+
+      <!-- BODY CONTENT -->
+      <div class="dashboard-content">
+
+        <!-- SIMPLE CLEAN HEADER -->
+        <div class="scanner-page-header">
+          <div class="header-titles">
+            <h1><i class="fa-solid fa-barcode text-primary"></i> Barcode &amp; Vehicle Scanner</h1>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <a href="vehicleBarcodes.html" target="_blank" style="display:inline-flex; align-items:center; gap:6px; padding:8px 13px; border-radius:8px; border:1px solid #cbd5e1; background:#ffffff; color:#1e293b; font-size:0.8rem; font-weight:600; text-decoration:none;">
+              <i class="fa-solid fa-barcode"></i> Vehicle Barcodes
+            </a>
+            <div class="active-gate-badge">
+              <i class="fa-solid fa-torii-gate"></i>
+              <span>Active Gate:</span>
+              <strong id="selectedGateDisplay">Gate 01 - Main Entrance</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- SIDE-BY-SIDE: SCANNER TERMINAL & VERIFICATION DETAILS -->
+        <div class="scanner-grid">
+          
+          <!-- LEFT COLUMN: SCANNER TERMINAL -->
+          <div class="scanner-card">
+            <div class="card-header">
+              <h3><i class="fa-solid fa-qrcode"></i> Scanner Terminal</h3>
+              <span class="pulse-indicator"><span class="pulse-dot"></span> Ready</span>
+            </div>
+
+            <div class="card-body">
+              <form id="barcodeForm" class="simple-scan-form">
+                <label for="barcodeInput" class="scan-label">Scan Barcode / Enter Vehicle No:</label>
+                <div class="scan-input-group">
+                  <i class="fa-solid fa-barcode input-icon"></i>
+                  <input type="text" id="barcodeInput" class="scan-input" autofocus autocomplete="off">
+                </div>
+                
+                <div class="scan-btn-group">
+                  <button type="submit" class="btn-scan-primary">
+                    <i class="fa-solid fa-magnifying-glass"></i> Verify &amp; Scan
+                  </button>
+                  <button type="button" class="btn-scan-clear" id="btnClearScan">
+                    <i class="fa-solid fa-rotate-left"></i> Clear
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: VERIFICATION DETAILS -->
+          <div class="verification-card" id="verificationResultCard">
+            <div class="card-header">
+              <h3><i class="fa-solid fa-shield-halved"></i> Verification Details</h3>
+              <span id="scanStatusBadge" class="status-badge ready"><i class="fa-solid fa-circle-notch fa-spin"></i> Ready</span>
+            </div>
+
+            <div class="card-body" id="scanDetailsContainer">
+              <div class="empty-verification-state">
+                <div class="empty-icon-wrap">
+                  <i class="fa-solid fa-id-card-clip"></i>
+                </div>
+                <h4>No Pass or Vehicle Scanned</h4>
+                <p>Scan a vehicle pass, night permit, visitor pass, or student/staff ID using the scanner on the left to view verification details.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RECENT GATE MOVEMENTS LOG TABLE -->
+        <div class="table-card gate-log-card">
+          <div class="table-header">
+            <div>
+              <h3><i class="fa-solid fa-clock-rotate-left"></i> Today's Gate Movements</h3>
+            </div>
+            <div class="gate-search-box">
+              <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              <input type="text" id="gateLogSearch" class="gate-search-input">
+              <button type="button" id="btnClearGateSearch" class="btn-clear-table-search" title="Clear Search" style="display:none;">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="gateLogIndicator" class="table-record-indicator">
+            <span id="gateLogIndicatorText"><i class="fa-solid fa-list-check"></i> Showing latest 15 records</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Time &amp; Date</th>
+                  <th>Gate</th>
+                  <th>Category</th>
+                  <th>ID / Plate No</th>
+                  <th>Holder / Vehicle Info</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="activityLogBody">
+                <tr>
+                  <td colspan="6" style="text-align: center; color: #64748b; padding: 1.5rem;">
+                    <i class="fa-solid fa-spinner fa-spin"></i> Loading recent movements...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <div><i class="fa-solid fa-shield"></i> UNIGUARD SECURITY MANAGEMENT SYSTEM</div>
+        <div>UNIVERSITY OF COLOMBO, SRI LANKA</div>
+        <div>&copy; All rights reserved</div>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <script src="../../assets/js/common.js?v=2.1"></script>
+  <script src="scanner.js?v=2.8"></script>
+  <script src="/Uniguard/FrontEnd/Member1/jso/jso-notifications.js"></script>
+</body>
+</html>

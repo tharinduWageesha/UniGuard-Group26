@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniGuard - OIC Department Reports</title>
+
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- jsPDF & AutoTable for official PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../../assets/css/common.css">
+    <link rel="stylesheet" href="../oic-notifications.css">
+    <style>
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .filter-tab-btn {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .filter-tab-btn:hover {
+            background: var(--primary-light-blue);
+            color: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+        .filter-tab-btn.active {
+            background: var(--primary-blue);
+            color: #ffffff;
+            border-color: var(--primary-blue);
+        }
+        .badge-frequency {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+        .badge-freq-daily { background: #e0f2fe; color: #0369a1; }
+        .badge-freq-monthly { background: #fef3c7; color: #b45309; }
+        .badge-freq-annually { background: #f3e8ff; color: #7e22ce; }
+
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-container {
+            background: #ffffff;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 620px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+            padding: 24px;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+        }
+        .modal-header h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #64748b;
+        }
+        .freq-pill-group {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .freq-pill-btn {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 8px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #475569;
+            transition: all 0.2s ease;
+        }
+        .freq-pill-btn:hover {
+            border-color: #93c5fd;
+            background: #eff6ff;
+        }
+        .freq-pill-btn.active {
+            border-color: var(--primary-blue);
+            background: #eff6ff;
+            color: var(--primary-blue);
+        }
+        .mode-toggle-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 1rem;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 8px;
+        }
+        .mode-toggle-btn {
+            background: transparent;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .mode-toggle-btn.active {
+            background: #ffffff;
+            color: var(--primary-blue);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .stats-preview-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 14px;
+        }
+        .stats-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .stat-mini-pill {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 8px 10px;
+        }
+        .stat-mini-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            display: block;
+        }
+        .stat-mini-num {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="brand-header">
+                <div class="brand-logo">
+                    <img src="../../images/logo.png" alt="UniGuard Logo" class="logopng">
+                </div>
+                <div class="brand-text">
+                    <h2>UniGuard Security</h2>
+                    <p>Officer in Charge</p>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <span class="menu-label">OIC OPERATIONS</span>
+                <a href="../dashboard/dashboard.html" class="nav-item"><i class="fa-solid fa-chart-line"></i> OIC Dashboard</a>
+                <a href="../assignTasks/assignTask.html" class="nav-item"><i class="fa-solid fa-list-check"></i> Assign Tasks</a>
+                <a href="../csoDirectives/csoDirectives.html" class="nav-item"><i class="fa-solid fa-user-shield"></i> CSO Directives</a>
+                <a href="../incidents/incidents.html" class="nav-item"><i class="fa-solid fa-triangle-exclamation"></i> Incident Reports</a>
+                <a href="../visitorPass/visitorPass.html" class="nav-item"><i class="fa-solid fa-id-card"></i> Visitor Requests</a>
+                <a href="../events/events.html" class="nav-item"><i class="fa-solid fa-calendar-check"></i> Manage Events</a>
+                <a href="../nightVehicle/nightVehicle.html" class="nav-item"><i class="fa-solid fa-car-side"></i> Night Vehicle Entry</a>
+                <a href="reports.html" class="nav-item active"><i class="fa-solid fa-file-invoice"></i> Department Reports</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout" onclick="window.location.href='../loginPage.html'"><i class="fa-solid fa-power-off"></i> LOGOUT</button>
+            </div>
+        </aside>
+
+        <!-- MAIN WRAPPER -->
+        <main class="main-wrapper">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <div class="welcome-greet">
+                    <div class="welcome-icon"><i class="fa-solid fa-sun"></i></div>
+                    <div class="welcome-text">
+                        <span class="welcome-hi">Good day,</span>
+                        <span class="welcome-name" id="oicDisplayName">OIC Officer</span>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="time-display">
+                        <span id="current-time" class="time-text">--:--:-- PM</span>
+                        <span id="current-date" class="date-text">-- ---- ----</span>
+                    </div>
+
+                    <div class="notification-wrapper">
+                        <div class="notification-icon" id="notifBell">
+                            <i class="fa-regular fa-bell"></i>
+                            <span class="badge" id="notifBadge" style="display:none;">0</span>
+                        </div>
+                        <div class="notification-dropdown" id="notifDropdown">
+                            <div class="notif-header">
+                                <h4>Notifications</h4>
+                                <a href="#" id="notifMarkRead">Mark all as read</a>
+                            </div>
+                            <div class="notif-list">
+                                <div class="notif-empty">
+                                    <i class="fa-regular fa-bell"></i>
+                                    <span>Loading live alerts...</span>
+                                </div>
+                            </div>
+                            <a href="../incidents/incidents.html" class="notif-footer">View All Incident Alerts</a>
+                        </div>
+                    </div>
+
+                    <a href="../myprofile.html" class="user-profile-link">
+                        <div class="user-profile">
+                            <img src="https://ui-avatars.com/api/?name=OIC+Officer&background=0088ff&color=fff" alt="Profile Avatar" class="avatar" id="oicAvatarImg">
+                            <div class="user-info">
+                                <span class="user-name" id="oicProfileName">OIC Officer</span>
+                                <span class="user-role" id="oicSectorBadge">OIC - MAIN GATE COMPLEX</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </header>
+
+            <!-- PAGE CONTENT -->
+            <div class="dashboard-content">
+
+                <!-- BANNER -->
+                <section class="banner-card">
+                    <div class="blue-accent"></div>
+                    <div class="banner-body">
+                        <h1>Department Security Reports</h1>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">
+                            View, generate, and dispatch verified Daily, Monthly, and Annual Security Reports for your sector directly to the Chief Security Officer (CSO).
+                        </p>
+                    </div>
+                </section>
+
+                <!-- STAT CARDS -->
+                <section class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">TOTAL REPORTS</span>
+                        <div class="stat-value">
+                            <span class="stat-num blue" id="countTotalReports">0</span>
+                        </div>
+                        <span class="stat-text">Dispatched to CSO</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-label">DAILY REPORTS</span>
+                        <div class="stat-value">
+                            <span class="stat-num blue" id="countDailyReports">0</span>
+                        </div>
+                        <span class="stat-text">Daily Shift Audits</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-label">MONTHLY REPORTS</span>
+                        <div class="stat-value">
+                            <span class="stat-num orange" id="countMonthlyReports">0</span>
+                        </div>
+                        <span class="stat-text">Monthly Consolidations</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-label">ANNUAL AUDITS</span>
+                        <div class="stat-value">
+                            <span class="stat-num green" id="countAnnualReports">0</span>
+                        </div>
+                        <span class="stat-text">Annual Sector Reviews</span>
+                    </div>
+                </section>
+
+                <!-- MAIN TABLE CARD (FULL WIDTH & CLEAN) -->
+                <section class="table-card">
+                    <div class="table-header" style="flex-wrap: wrap; gap: 12px;">
+                        <div>
+                            <h3 style="margin: 0;"><i class="fa-solid fa-file-shield" style="color:var(--primary-blue);"></i> DEPARTMENT REPORTS DIRECTORY</h3>
+                        </div>
+                        <!-- PRIMARY ACTION BUTTON TO OPEN SUBMISSION MODAL -->
+                        <div style="margin-left: auto;">
+                            <button type="button" class="btn-primary" onclick="openSubmitReportModal()" style="padding: 0.65rem 1.25rem; font-weight: 700; gap: 8px;">
+                                <i class="fa-solid fa-plus"></i> Submit New Report to CSO
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- FREQUENCY FILTER TABS -->
+                    <div class="filter-tabs">
+                        <button type="button" class="filter-tab-btn active" data-freq="All" onclick="setFrequencyFilter('All')">
+                            <i class="fa-solid fa-border-all"></i> All Reports
+                        </button>
+                        <button type="button" class="filter-tab-btn" data-freq="Daily" onclick="setFrequencyFilter('Daily')">
+                            <i class="fa-regular fa-calendar-day"></i> Daily Reports
+                        </button>
+                        <button type="button" class="filter-tab-btn" data-freq="Monthly" onclick="setFrequencyFilter('Monthly')">
+                            <i class="fa-regular fa-calendar"></i> Monthly Reports
+                        </button>
+                        <button type="button" class="filter-tab-btn" data-freq="Annually" onclick="setFrequencyFilter('Annually')">
+                            <i class="fa-regular fa-calendar-check"></i> Annual Audits
+                        </button>
+
+                        <div class="table-search" style="margin-left: auto; max-width: 320px;">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="reportSearchInput" onkeyup="filterHistoryTable()" placeholder="Search title, ID, or period...">
+                        </div>
+                    </div>
+
+                    <!-- TABLE CONTENT -->
+                    <div class="table-responsive">
+                        <table class="data-table" id="oicReportsTable">
+                            <thead>
+                                <tr>
+                                    <th>Report Code</th>
+                                    <th>Title & Description</th>
+                                    <th>Frequency</th>
+                                    <th>Period</th>
+                                    <th>Submission Date</th>
+                                    <th>CSO Review Status</th>
+                                    <th style="text-align: right;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="oicReportsTableBody">
+                                <tr>
+                                    <td colspan="7" style="text-align: center; padding: 28px; color: #64748b;">
+                                        <i class="fa-solid fa-spinner fa-spin"></i> Loading department reports...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="footer" style="padding: 1.5rem; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); background: #ffffff; margin-top: auto;">
+                <div><i class="fa-solid fa-shield"></i> UNIGUARD SECURITY MANAGEMENT SYSTEM</div>
+                <div>UNIVERSITY OF COLOMBO, SRI LANKA</div>
+                <div>&copy; All rights reserved</div>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- 1. SUBMIT REPORT MODAL (CLEAN & SIMPLE) -->
+    <div class="modal-overlay" id="submitReportModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-file-circle-plus" style="color:var(--primary-blue);"></i> Submit Department Report to CSO</h3>
+                <button type="button" class="close-btn" onclick="closeSubmitReportModal()">&times;</button>
+            </div>
+
+            <form id="departmentReportForm" onsubmit="handleReportSubmission(event)">
+                
+                <!-- FREQUENCY SELECTION PILLS -->
+                <div class="form-group mb-3">
+                    <label style="font-weight:700; margin-bottom:6px; display:block;">Select Report Frequency <span style="color:red;">*</span></label>
+                    <div class="freq-pill-group">
+                        <button type="button" class="freq-pill-btn" id="pillDaily" onclick="selectModalFrequency('Daily')">
+                            <i class="fa-regular fa-calendar-day"></i><br>Daily Report
+                        </button>
+                        <button type="button" class="freq-pill-btn active" id="pillMonthly" onclick="selectModalFrequency('Monthly')">
+                            <i class="fa-regular fa-calendar"></i><br>Monthly Report
+                        </button>
+                        <button type="button" class="freq-pill-btn" id="pillAnnually" onclick="selectModalFrequency('Annually')">
+                            <i class="fa-regular fa-calendar-check"></i><br>Annual Audit
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SUBMISSION METHOD TOGGLE -->
+                <div class="form-group mb-3">
+                    <label style="font-weight:700; margin-bottom:6px; display:block;">Creation Method</label>
+                    <div class="mode-toggle-group">
+                        <button type="button" class="mode-toggle-btn active" id="btnModeSystem" onclick="switchSubmissionMode('system')">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Auto-Generate via Live Stats
+                        </button>
+                        <button type="button" class="mode-toggle-btn" id="btnModeUpload" onclick="switchSubmissionMode('upload')">
+                            <i class="fa-solid fa-paperclip"></i> Attach Local PDF File
+                        </button>
+                    </div>
+                </div>
+
+                <!-- REPORT TITLE & PERIOD -->
+                <div class="form-group mb-3">
+                    <label style="font-weight:700;">Report Title <span style="color:red;">*</span></label>
+                    <input type="text" id="reportTitle" class="form-control" required style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:6px; font-size:13.5px;">
+                </div>
+
+                <div class="form-group mb-3">
+                    <label style="font-weight:700;">Reporting Period <span style="color:red;">*</span></label>
+                    <input type="text" id="reportPeriod" class="form-control" required style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:6px; font-size:13.5px;">
+                </div>
+
+                <!-- AUTO-GENERATE STATS PREVIEW -->
+                <div id="systemStatsContainer" class="stats-preview-box">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <strong style="font-size:0.8rem; color:#0f172a;"><i class="fa-solid fa-chart-column" style="color:var(--primary-blue);"></i> Security Data Snapshot (Rendered in PDF)</strong>
+                        <button type="button" class="btn-secondary btn-xs" onclick="loadLiveDepartmentStats()" title="Refresh Data"><i class="fa-solid fa-arrows-rotate"></i></button>
+                    </div>
+                    <div class="stats-preview-grid">
+                        <div class="stat-mini-pill">
+                            <span class="stat-mini-label">Incidents Recorded</span>
+                            <span class="stat-mini-num" id="prevIncidentsCount">0</span>
+                            <small style="font-size:10.5px; color:#ef4444;" id="prevCriticalCount">0 Critical</small>
+                        </div>
+                        <div class="stat-mini-pill">
+                            <span class="stat-mini-label">Campus Events</span>
+                            <span class="stat-mini-num" id="prevEventsCount">0</span>
+                            <small style="font-size:10.5px; color:#10b981;" id="prevAttendeesCount">0 Attendees</small>
+                        </div>
+                        <div class="stat-mini-pill">
+                            <span class="stat-mini-label">Visitor Passes</span>
+                            <span class="stat-mini-num" id="prevVisitorsCount">0</span>
+                            <small style="font-size:10.5px; color:#0284c7;" id="prevPassesIssued">0 Issued</small>
+                        </div>
+                        <div class="stat-mini-pill">
+                            <span class="stat-mini-label">Shift Tasks</span>
+                            <span class="stat-mini-num" id="prevTasksCount">0</span>
+                            <small style="font-size:10.5px; color:#84cc16;">Completed</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FILE DROPZONE (FOR UPLOAD MODE) -->
+                <div id="fileUploadContainer" class="form-group mb-3" style="display: none;">
+                    <label style="font-weight:700;">Select Local PDF Document <span style="color:red;">*</span></label>
+                    <input type="file" id="reportFileInput" accept=".pdf" class="form-control" onchange="updateFileName(this)" style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:6px;">
+                    <small id="fileNameDisplay" style="display:block; margin-top:4px; color:#64748b;">Please select a valid .pdf file from your computer.</small>
+                </div>
+
+                <!-- REMARKS / NOTES -->
+                <div class="form-group mb-3">
+                    <label style="font-weight:700;">Executive Observations & Remarks for CSO (Optional)</label>
+                    <textarea id="reportRemarks" class="form-control" rows="3" placeholder="Provide operational notes or perimeter status for Chief Security Officer..." style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px;"></textarea>
+                </div>
+
+                <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px; border-top:1px solid #e2e8f0; padding-top:14px;">
+                    <button type="button" class="btn-secondary" onclick="closeSubmitReportModal()">Cancel</button>
+                    <button type="submit" class="btn-primary" id="btnSubmitReport" style="padding:0.65rem 1.4rem; font-weight:700;">
+                        <i class="fa-solid fa-paper-plane"></i> <span id="btnSubmitText">Generate PDF & Submit to CSO</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. VIEW REPORT BRIEFING MODAL -->
+    <div class="modal-overlay" id="viewOicReportModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="modalReportTitle"><i class="fa-solid fa-file-invoice" style="color:var(--primary-blue);"></i> Report Details</h3>
+                <button type="button" class="close-btn" onclick="closeOicReportModal()">&times;</button>
+            </div>
+            <div id="modalReportContent"></div>
+            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px; border-top:1px solid #e2e8f0; padding-top:14px;">
+                <button type="button" class="btn-secondary" onclick="closeOicReportModal()">Close</button>
+                <button type="button" class="btn-primary" id="btnModalDownload"><i class="fa-solid fa-download"></i> Download PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../../auth.js"></script>
+    <script src="../oic-notifications.js"></script>
+    <script src="reports.js"></script>
+</body>
+</html>

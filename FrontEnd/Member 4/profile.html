@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | UniGuard Security</title>
+  <link rel="stylesheet" href="../Member 2/shared/base.css">
+  <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">
+          <img src="../Member 2/images/WhatsApp Image 2026-07-24 at 17.24.27.jpeg" alt="UniGuard Logo" class="logo-img">
+        </div>
+        <div class="brand-text">
+          <h1>UniGuard Security</h1>
+          <p>HELP CENTRE</p>
+        </div>
+      </div>
+
+      <div class="sidebar-section-label">HELP CENTRE OPERATIONS</div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M3 3h8v8H3zM13 3h8v5h-8zM13 12h8v9h-8zM3 15h8v6H3z"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="faq.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>FAQs</span>
+        </a>
+        <a href="categories.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span>Categories</span>
+        </a>
+        <a href="support.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Requests</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-section-label" style="margin-top: 16px;">ACCOUNT & SETTINGS</div>
+
+      <nav class="sidebar-nav">
+        <a href="profile.html" class="nav-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Profile</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-logout">
+        <button class="btn-logout" type="button" data-logout>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <div class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu-toggle" type="button" data-menu-toggle><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+        <div class="welcome-greet">
+          <div class="welcome-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></div>
+          <div class="welcome-text">
+            <span class="welcome-hi">Good morning,</span>
+            <span class="welcome-name" id="headerName">Support Agent</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-datetime">
+            <div class="time" data-clock-time>--:--:--</div>
+            <div class="date" data-clock-date>LOADING...</div>
+          </div>
+          <div class="topbar-notif">
+            <button class="notif-btn" type="button" data-notif-btn aria-label="Notifications">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="17" height="17"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="notif-badge">3</span>
+            </button>
+            <div class="notif-dropdown" data-notif-dropdown>
+              <div class="notif-dropdown-header">
+                <span>Notifications</span>
+                <span class="badge badge-info">3 New</span>
+              </div>
+              <div class="notif-dropdown-item">
+                <span class="notif-dot"></span>
+                <div>
+                  <p>New support ticket submitted by visitor.</p>
+                  <span>5 minutes ago</span>
+                </div>
+              </div>
+              <div class="notif-dropdown-item">
+                <span class="notif-dot"></span>
+                <div>
+                  <p>FAQ category updated.</p>
+                  <span>1 hour ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <a href="profile.html" class="topbar-user">
+            <img src="https://i.pravatar.cc/80?img=12" alt="Support Agent">
+            <div>
+              <div class="user-name">Support Agent</div>
+              <span class="role-badge">HELP CENTRE AGENT</span>
+            </div>
+          </a>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <div class="page-banner">
+          <div>
+            <h2>My Profile</h2>
+            <p style="color: var(--color-text-muted); font-size: 13.5px; margin-top: 4px;">View and manage your account details and password</p>
+          </div>
+        </div>
+
+        <div class="profile-layout" style="display: grid; grid-template-columns: 320px 1fr; gap: 24px; align-items: start;">
+          <!-- PROFILE SUMMARY CARD -->
+          <div class="panel" style="text-align: center; padding: 28px 20px;">
+            <div style="position: relative; width: 96px; height: 96px; margin: 0 auto 16px;">
+              <img src="https://i.pravatar.cc/160?img=12" alt="Avatar" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid var(--color-primary-light);">
+            </div>
+            <h3 id="profileName" style="font-size: 18px; font-weight: 700; color: var(--color-text-dark); margin: 0;">Support Agent</h3>
+            <p id="profileRole" style="font-size: 13px; font-weight: 600; color: var(--color-primary); margin: 4px 0 12px;">Support Agent</p>
+            <span class="badge badge-success" style="font-size: 12px; padding: 4px 12px;">Active Account</span>
+
+            <hr style="border: none; border-top: 1px solid var(--color-border); margin: 20px 0;">
+
+            <div style="text-align: left; font-size: 13px; display: flex; flex-direction: column; gap: 10px;">
+              <div>
+                <span style="color: var(--color-text-muted); display: block; font-size: 12px;">Username</span>
+                <strong id="displayUsername" style="color: var(--color-text-dark);">support_agent</strong>
+              </div>
+              <div>
+                <span style="color: var(--color-text-muted); display: block; font-size: 12px;">Email</span>
+                <strong id="profileEmail" style="color: var(--color-text-dark);">support@uniguard.lk</strong>
+              </div>
+              <div>
+                <span style="color: var(--color-text-muted); display: block; font-size: 12px;">Department</span>
+                <strong style="color: var(--color-text-dark);">Help Centre Operations</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- EDIT FORMS -->
+          <div style="display: flex; flex-direction: column; gap: 24px;">
+            <div class="panel">
+              <div class="panel-header" style="margin-bottom: 20px; border-bottom: 1px solid var(--color-border); padding-bottom: 14px;">
+                <h3 style="font-size: 16px; font-weight: 700; color: var(--color-text-dark); margin: 0;">Personal Information</h3>
+              </div>
+
+              <form id="profileForm">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                  <div>
+                    <label for="firstName" style="display: block; font-weight: 600; font-size: 13px; color: var(--color-text-dark); margin-bottom: 6px;">First Name</label>
+                    <input type="text" id="firstName" placeholder="First Name" required style="width: 100%; padding: 10px 14px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 13.5px; outline: none;">
+                  </div>
+                  <div>
+                    <label for="lastName" style="display: block; font-weight: 600; font-size: 13px; color: var(--color-text-dark); margin-bottom: 6px;">Last Name</label>
+                    <input type="text" id="lastName" placeholder="Last Name" required style="width: 100%; padding: 10px 14px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 13.5px; outline: none;">
+                  </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+                  <div>
+                    <label for="email" style="display: block; font-weight: 600; font-size: 13px; color: var(--color-text-dark); margin-bottom: 6px;">Email Address</label>
+                    <input type="email" id="email" placeholder="Email" required style="width: 100%; padding: 10px 14px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 13.5px; outline: none;">
+                  </div>
+                  <div>
+                    <label for="username" style="display: block; font-weight: 600; font-size: 13px; color: var(--color-text-dark); margin-bottom: 6px;">Username</label>
+                    <input type="text" id="username" placeholder="Username" required style="width: 100%; padding: 10px 14px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 13.5px; outline: none;">
+                  </div>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end;">
+                  <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg> UNIGUARD SECURITY MANAGEMENT SYSTEM</span>
+        <span>UNIVERSITY OF COLOMBO, SRI LANKA</span>
+        <span>&copy; ALL RIGHTS RESERVED</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../auth.js"></script>
+  <script src="../Member 2/shared/base.js"></script>
+  <script src="profile.js"></script>
+</body>
+</html>

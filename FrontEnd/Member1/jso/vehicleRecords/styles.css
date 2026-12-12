@@ -1,0 +1,589 @@
+/* ==========================================================
+   JSO VEHICLE RECORDS — COMPACT, CLEAN CHECKPOINT LOG UI
+   ========================================================== */
+
+/* ===== Topbar & Old My Profile Pill Button (Consistent with JSO) ===== */
+.topbar {
+  justify-content: flex-end !important;
+}
+
+.topbar .search-bar,
+.search-bar {
+  display: none !important;
+}
+
+.topbar-right {
+  margin-left: auto;
+}
+
+.user-profile-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  gap: 6px;
+}
+
+.user-profile-link::after {
+  content: "\25BE";
+  font-size: 11px;
+  color: var(--text-faint);
+  margin-left: 2px;
+}
+
+.user-profile {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 6px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--bg-main);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.user-profile-link:hover .user-profile {
+  border-color: var(--primary-blue);
+  background: var(--primary-light-blue);
+}
+
+.user-profile .avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--primary-blue);
+}
+
+.user-profile .user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.user-profile .user-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.user-profile .user-role {
+  font-size: 9px;
+  letter-spacing: 0.4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--primary-light-blue);
+  color: var(--primary-blue);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.user-profile .user-role::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--primary-blue);
+}
+
+.welcome-greet {
+  display: flex !important;
+  flex-direction: row;
+  align-items: center !important;
+  gap: 12px !important;
+  flex-wrap: wrap !important;
+  padding-left: 0;
+}
+
+.welcome-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--primary-light-blue);
+  color: var(--primary-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.welcome-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.welcome-hi {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.welcome-name {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--primary-blue);
+}
+
+/* Sidebar nav consistency */
+.sidebar-footer .btn-logout,
+.btn-logout {
+  background: #eaf2ff !important;
+  color: #2563eb !important;
+}
+
+.sidebar-footer .btn-logout:hover,
+.btn-logout:hover {
+  background: #d6e7ff !important;
+  color: #1d4ed8 !important;
+}
+
+/* Sidebar nav pattern refresh */
+.nav-menu{
+  padding:6px 8px;
+}
+.nav-menu .nav-item{
+  margin:4px 4px;
+  padding:10px 12px;
+  border-radius:10px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.nav-menu .nav-item i{
+  width:26px;
+  height:26px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:8px;
+  background:var(--bg-main);
+  font-size:13px;
+  flex-shrink:0;
+}
+.nav-menu .nav-item:hover{
+  background:var(--primary-light-blue);
+}
+.nav-menu .nav-item:hover i{
+  background:#ffffff;
+}
+.nav-menu .nav-item.active{
+  background:var(--primary-light-blue);
+  color:var(--primary-blue);
+  font-weight:600;
+  border-left:3px solid var(--primary-blue);
+  padding-left:9px;
+}
+.nav-menu .nav-item.active i{
+  background:#ffffff;
+  color:var(--primary-blue);
+}
+.menu-label{
+  display:block;
+  margin:14px 12px 6px;
+  padding-top:10px;
+  border-top:1px solid var(--border-color);
+  font-size:10px;
+  letter-spacing:1px;
+}
+.menu-label:first-of-type{
+  border-top:none;
+  margin-top:6px;
+}
+
+/* ==========================================================
+   PAGE CONTENT — COMPACT & EASY TO SCAN
+   ========================================================== */
+.vr-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.vr-title {
+  margin: 0;
+  font-size: 1.48rem;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: -0.02em;
+}
+
+.vr-subtitle {
+  margin: 3px 0 0;
+  font-size: 0.84rem;
+  color: #6b7280;
+}
+
+/* Inline Summary Strip */
+.vr-summary-strip {
+  display: flex;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.vr-metric {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 12px 18px;
+  background: transparent;
+  border: none;
+  border-right: 1px solid #eef0f3;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.vr-metric:last-child {
+  border-right: none;
+}
+
+.vr-metric:hover {
+  background: #f9fafb;
+}
+
+.vr-metric-num {
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.vr-metric-num.is-green {
+  color: #15803d;
+}
+
+.vr-metric-num.is-amber {
+  color: #b45309;
+}
+
+.vr-metric-label {
+  font-size: 0.8rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+/* Main Compact Movement Log Panel */
+.vr-panel {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.vr-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 18px;
+  border-bottom: 1px solid #e5e7eb;
+  flex-wrap: wrap;
+}
+
+.vr-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.vr-tab {
+  padding: 13px 10px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #6b7280;
+  cursor: pointer;
+  transition: color 0.14s ease, border-color 0.14s ease;
+}
+
+.vr-tab:hover {
+  color: #111827;
+}
+
+.vr-tab.active {
+  color: #1d4ed8;
+  border-bottom-color: #1d4ed8;
+}
+
+.vr-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  flex-wrap: wrap;
+}
+
+.vr-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 230px;
+}
+
+.vr-search i,
+.vr-search svg {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  color: #9ca3af;
+  font-size: 0.78rem;
+  pointer-events: none;
+}
+
+.vr-search input {
+  width: 100%;
+  height: 34px;
+  padding: 6px 10px 6px 32px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 0.81rem;
+  color: #111827;
+  background: #f9fafb;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.vr-search input:focus {
+  border-color: #93c5fd;
+  background: #ffffff;
+}
+
+.vr-select {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 0.81rem;
+  color: #374151;
+  background: #ffffff;
+  outline: none;
+  cursor: pointer;
+}
+
+.vr-select:focus {
+  border-color: #93c5fd;
+}
+
+.vr-reset-btn {
+  padding: 6px 10px;
+  border: none;
+  background: none;
+  color: #2563eb;
+  font-size: 0.79rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vr-reset-btn:hover {
+  text-decoration: underline;
+}
+
+/* Compact Chronological Rows */
+.vr-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.vr-date-group {
+  padding: 7px 18px;
+  background: #f9fafb;
+  border-bottom: 1px solid #eef0f3;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #6b7280;
+  letter-spacing: 0.02em;
+}
+
+.vr-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  border-bottom: 1px solid #f3f4f6;
+  transition: background 0.12s ease;
+}
+
+.vr-row:last-child {
+  border-bottom: none;
+}
+
+.vr-row:hover {
+  background: #fafafa;
+}
+
+.vr-dir-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.74rem;
+  flex-shrink: 0;
+}
+
+.vr-dir-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.vr-dir-icon.entry {
+  background: #ecfdf5;
+  color: #15803d;
+}
+
+.vr-dir-icon.exit {
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.vr-plate {
+  min-width: 112px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: 0.02em;
+}
+
+.vr-details {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vr-owner {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.vr-meta {
+  font-size: 0.78rem;
+  color: #6b7280;
+}
+
+.vr-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.vr-time {
+  font-size: 0.78rem;
+  color: #6b7280;
+  font-variant-numeric: tabular-nums;
+}
+
+.vr-action-tag {
+  min-width: 44px;
+  text-align: right;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.vr-action-tag.entry {
+  color: #15803d;
+}
+
+.vr-action-tag.exit {
+  color: #b45309;
+}
+
+.vr-empty {
+  padding: 40px 18px;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 0.85rem;
+}
+
+/* Compact Pagination Bar */
+.vr-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px;
+  border-top: 1px solid #eef0f3;
+  background: #fcfcfd;
+}
+
+.vr-page-info {
+  font-size: 0.78rem;
+  color: #6b7280;
+}
+
+.vr-page-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.vr-page-btn {
+  padding: 5px 11px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #374151;
+  font-size: 0.77rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vr-page-btn:hover:not(:disabled) {
+  background: #f3f4f6;
+}
+
+.vr-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 720px) {
+  .vr-toolbar {
+    padding: 0 14px;
+  }
+
+  .vr-controls {
+    width: 100%;
+    padding-bottom: 10px;
+  }
+
+  .vr-search {
+    flex: 1;
+    width: auto;
+  }
+
+  .vr-row {
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    gap: 8px;
+  }
+
+  .vr-plate {
+    min-width: auto;
+  }
+
+  .vr-right {
+    margin-left: auto;
+    gap: 10px;
+  }
+}

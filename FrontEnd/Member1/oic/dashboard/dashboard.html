@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniGuard - OIC Dashboard</title>
+  
+  <!-- Google Fonts & FontAwesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Chart.js Library -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../assets/css/common.css">
+  <link rel="stylesheet" href="../oic-notifications.css">
+</head>
+<body>
+  <div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand-header">
+        <div class="brand-logo">
+          <img src="../../images/logo.png" alt="UniGuard Logo" class="logopng">
+        </div>
+        <div class="brand-text">
+          <h2>UniGuard Security</h2>
+          <p>Officer in Charge</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <span class="menu-label">OIC OPERATIONS</span>
+        <a href="dashboard.html" class="nav-item active"><i class="fa-solid fa-chart-line"></i> OIC Dashboard</a>
+        <a href="../assignTasks/assignTask.html" class="nav-item"><i class="fa-solid fa-list-check"></i> Assign Tasks</a>
+        <a href="../csoDirectives/csoDirectives.html" class="nav-item"><i class="fa-solid fa-user-shield"></i> CSO Management</a>
+        <a href="../incidents/incidents.html" class="nav-item"><i class="fa-solid fa-triangle-exclamation"></i>Incident Reports</a>
+        <a href="../visitorPass/visitorPass.html" class="nav-item"><i class="fa-solid fa-id-card"></i> Visitor Requests</a>
+        <a href="../events/events.html" class="nav-item"><i class="fa-solid fa-car-side"></i> Manage Events</a>
+        <a href="../nightVehicle/nightVehicle.html" class="nav-item"><i class="fa-solid fa-car-side"></i> Night Vehicle Entry</a>
+        <a href="../reports/reports.html" class="nav-item"><i class="fa-solid fa-file-invoice"></i> Department Reports</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" onclick="window.location.href='../loginPage.html'"><i class="fa-solid fa-power-off"></i> LOGOUT</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-wrapper">
+      
+      <!-- TOPBAR HEADER -->
+      <header class="topbar">
+        <div class="welcome-greet">
+          <div class="welcome-icon"><i class="fa-solid fa-sun"></i></div>
+          <div class="welcome-text">
+            <span class="welcome-hi">Good morning,</span>
+            <span class="welcome-name">Saman</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="time-display">
+            <span id="current-time" class="time-text">--:--:-- PM</span>
+            <span id="current-date" class="date-text">-- ---- ----</span>
+          </div>
+
+          <div class="notification-wrapper">
+            <div class="notification-icon" id="notifBell">
+              <i class="fa-regular fa-bell"></i>
+              <span class="badge" id="notifBadge" style="display:none;">0</span>
+            </div>
+            <div class="notification-dropdown" id="notifDropdown">
+              <div class="notif-header">
+                <h4>Notifications</h4>
+                <a href="#" id="notifMarkRead">Mark all as read</a>
+              </div>
+              <div class="notif-list">
+                <div class="notif-empty">
+                  <i class="fa-regular fa-bell"></i>
+                  <span>Loading live alerts...</span>
+                </div>
+              </div>
+              <a href="../incidents/incidents.html" class="notif-footer">View All Incident Alerts</a>
+            </div>
+          </div>
+
+          <a href="../myprofile.html" class="user-profile-link">
+          <div class="user-profile">
+            <img src="../../images/default-avatar.png" alt="Profile Avatar" class="avatar" id="oic-topbar-avatar" onerror="this.src='https://ui-avatars.com/api/?name=OIC&background=2563eb&color=fff'">
+            <div class="user-info">
+              <span class="user-name">Loading...</span>
+              <span class="user-role">OFFICER IN CHARGE</span>
+            </div>
+          </div>
+          </a>
+        </div>
+      </header>
+
+      <!-- DASHBOARD BODY CONTENT -->
+      <div class="dashboard-content">
+        
+        <!-- HERO / BANNER -->
+        <section class="banner-card">
+          <div class="blue-accent"></div>
+          <div class="banner-body">
+            <h1>Officer in Charge Dashboard</h1>
+            <p>University of Colombo Command Hub.</p>
+          </div>
+        </section>
+
+        <!-- STATS CARDS -->
+        <section class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">ACTIVE JSOS REGISTERED</span>
+            <div class="stat-value"><span class="stat-num blue" id="stat-oic-jsos">0</span> <span class="stat-text">Active</span></div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">ACTIVE TASK ASSIGNMENTS</span>
+            <div class="stat-value"><span class="stat-num blue" id="stat-oic-tasks">0</span> <span class="stat-text">Open</span></div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">PENDING VISITOR REQUESTS</span>
+            <div class="stat-value"><span class="stat-num red" id="stat-oic-visitors">0</span> <span class="stat-text">To Review</span></div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">NIGHT VEHICLE PERMITS</span>
+            <div class="stat-value"><span class="stat-num orange" id="stat-oic-night">0</span> <span class="stat-text">Active / Pending</span></div>
+          </div>
+        </section>
+
+        <!-- CHARTS SECTION -->
+        <section class="charts-grid">
+          <!-- LINE CHART -->
+          <div class="chart-card flex-2">
+            <h3>GATE ENTRY & INCIDENT TRENDS</h3>
+            <div class="chart-container">
+              <canvas id="trendsChart"></canvas>
+            </div>
+          </div>
+
+          <!-- DOUGHNUT CHART -->
+          <div class="chart-card flex-1">
+            <h3>JSO SECTOR DISTRIBUTION</h3>
+            <div class="chart-container donut-container">
+              <canvas id="distributionChart"></canvas>
+            </div>
+            <p class="chart-footer-note">Directing active patrol routes through assigned JSOs.</p>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <div><i class="fa-solid fa-shield"></i> UNIGUARD SECURITY MANAGEMENT SYSTEM</div>
+        <div>UNIVERSITY OF COLOMBO, SRI LANKA</div>
+        <div>&copy; All rights reserved</div>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <script src="../../assets/js/common.js"></script>
+  <script src="../oic-notifications.js"></script>
+  <script src="dashboard.js"></script>
+<script>
+
+function updateGreeting() {
+  const elements = document.querySelectorAll(".welcome-hi");
+  if (!elements.length) return;
+  const hour = new Date().getHours();
+  let greetingText = "Good morning";
+  if (hour >= 12 && hour < 17) {
+    greetingText = "Good afternoon";
+  } else if (hour >= 17) {
+    greetingText = "Good evening";
+  }
+  elements.forEach((el) => {
+    const text = el.textContent || "";
+    const hasComma = text.trim().endsWith(",");
+    el.textContent = greetingText + (hasComma ? "," : "");
+  });
+}
+
+(function() { if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", updateGreeting); } else { updateGreeting(); } })();
+</script>
+  <!-- FIXED NEED SUPPORT BUTTON (BOTTOM RIGHT CORNER) -->
+  <a href="/Uniguard/FrontEnd/support.html" class="need-support-btn" title="UniGuard Support Center">
+    <i class="fa-solid fa-headset"></i>
+    <span>Need Support?</span>
+  </a>
+
+  <style>
+    .need-support-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 99999;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #0088ff, #0f172a);
+      color: #ffffff !important;
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      box-shadow: 0 8px 24px rgba(0, 136, 255, 0.35);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .need-support-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 28px rgba(0, 136, 255, 0.5);
+      background: linear-gradient(135deg, #0077ee, #1e293b);
+      color: #ffffff !important;
+    }
+
+    .need-support-btn i {
+      font-size: 1.1rem;
+      color: #38bdf8;
+      animation: supportPulse 2s infinite ease-in-out;
+    }
+
+    @keyframes supportPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    @media (max-width: 640px) {
+      .need-support-btn {
+        bottom: 16px;
+        right: 16px;
+        padding: 10px 16px;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</body>
+</html>

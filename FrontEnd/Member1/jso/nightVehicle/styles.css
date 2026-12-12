@@ -1,0 +1,534 @@
+/* ==========================================================
+   JSO NIGHT VEHICLE ENTRY — ORIGINAL SHELL + SIMPLE PASS CHECK
+   ========================================================== */
+
+/* ===== Notification Dropdown (original) ===== */
+.notification-wrapper { position: relative; }
+.notification-dropdown {
+  display: none;
+  position: absolute;
+  top: 48px;
+  right: 0;
+  width: 340px;
+  max-width: 88vw;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+  border: 1px solid #e2e8f0;
+  z-index: 1000;
+  overflow: hidden;
+}
+.notification-dropdown.open { display: block; }
+.notif-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.notif-header h4 { font-size: 0.95rem; font-weight: 700; color: #1e293b; margin: 0; }
+.notif-header a { font-size: 0.78rem; font-weight: 600; color: #2563eb; text-decoration: none; cursor: pointer; }
+.notif-header a:hover { text-decoration: underline; }
+.notif-list { max-height: 320px; overflow-y: auto; }
+.notif-item {
+  display: flex;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #f1f5f9;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.notif-item:last-child { border-bottom: none; }
+.notif-item:hover { background: #f8fafc; }
+.notif-item.unread { background: #eff6ff; }
+.notif-item.unread:hover { background: #e0edff; }
+.notif-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem; flex-shrink: 0;
+}
+.notif-icon.danger { background: #fee2e2; color: #ef4444; }
+.notif-icon.warning { background: #fef3c7; color: #f59e0b; }
+.notif-icon.info { background: #dbeafe; color: #2563eb; }
+.notif-body { flex: 1; min-width: 0; }
+.notif-title { font-size: 0.85rem; font-weight: 700; color: #1e293b; margin: 0 0 2px; }
+.notif-desc { font-size: 0.78rem; color: #64748b; margin: 0 0 4px; line-height: 1.4; }
+.notif-time { font-size: 0.7rem; color: #94a3b8; font-weight: 600; }
+.notif-footer {
+  display: block; text-align: center; padding: 12px;
+  font-size: 0.8rem; font-weight: 700; color: #2563eb;
+  text-decoration: none; border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+.notif-footer:hover { background: #eef2ff; }
+
+/* ===== Logout button recolor: red -> blue (original) ===== */
+.sidebar-footer .btn-logout,
+.btn-logout {
+  background: #eaf2ff !important;
+  color: #2563eb !important;
+}
+.sidebar-footer .btn-logout:hover,
+.btn-logout:hover {
+  background: #d6e7ff !important;
+  color: #1d4ed8 !important;
+}
+
+/* ===== Original Topbar, Profile Pill & Sidebar Nav ===== */
+.topbar .search-bar,
+.search-bar{ display:none !important; }
+
+.user-profile-link{
+  display:inline-flex;
+  align-items:center;
+  text-decoration:none;
+  gap:6px;
+}
+.user-profile-link::after{
+  content:"\25BE";
+  font-size:11px;
+  color:var(--text-faint);
+  margin-left:2px;
+}
+.user-profile{
+  display:flex;
+  flex-direction:row-reverse;
+  align-items:center;
+  gap:10px;
+  padding:6px 14px 6px 6px;
+  border:1px solid var(--border-color);
+  border-radius:999px;
+  background:var(--bg-main);
+  transition:background .15s ease, border-color .15s ease;
+}
+.user-profile-link:hover .user-profile{
+  border-color:var(--primary-blue);
+  background:var(--primary-light-blue);
+}
+.user-profile .avatar{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:2px solid var(--primary-blue);
+}
+.user-profile .user-info{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:3px;
+}
+.user-profile .user-name{
+  font-size:13px;
+}
+.user-profile .user-role{
+  font-size:9px;
+  letter-spacing:.4px;
+  padding:2px 8px;
+  border-radius:999px;
+  background:var(--primary-light-blue);
+  color:var(--primary-blue);
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+.user-profile .user-role::before{
+  content:"";
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:var(--primary-blue);
+}
+
+.nav-menu{
+  padding:6px 8px;
+}
+.nav-menu .nav-item{
+  margin:4px 4px;
+  padding:10px 12px;
+  border-radius:10px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.nav-menu .nav-item i{
+  width:26px;
+  height:26px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:8px;
+  background:var(--bg-main);
+  font-size:13px;
+  flex-shrink:0;
+}
+.nav-menu .nav-item:hover{
+  background:var(--primary-light-blue);
+}
+.nav-menu .nav-item:hover i{
+  background:#ffffff;
+}
+.nav-menu .nav-item.active{
+  background:var(--primary-light-blue);
+  color:var(--primary-blue);
+  font-weight:600;
+  border-left:3px solid var(--primary-blue);
+  padding-left:9px;
+}
+.nav-menu .nav-item.active i{
+  background:#ffffff;
+  color:var(--primary-blue);
+}
+.menu-label{
+  display:block;
+  margin:14px 12px 6px;
+  padding-top:10px;
+  border-top:1px solid var(--border-color);
+  font-size:10px;
+  letter-spacing:1px;
+}
+.menu-label:first-of-type{
+  border-top:none;
+  margin-top:6px;
+}
+
+.topbar{
+  justify-content:flex-end !important;
+}
+.topbar-right{
+  margin-left:auto;
+}
+.welcome-greet{
+  display:flex !important;
+  flex-direction:row;
+  align-items:center !important;
+  gap:0.6rem !important;
+  flex-wrap:wrap !important;
+  padding-left:0;
+}
+.welcome-icon{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:var(--primary-light-blue);
+  color:var(--primary-blue);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:15px;
+  flex-shrink:0;
+}
+.welcome-text{
+  display:flex;
+  flex-direction:column;
+  line-height:1.2;
+}
+.welcome-hi{
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.6px;
+  font-weight:700;
+  color:var(--text-muted);
+}
+.welcome-name{
+  font-size:17px;
+  font-weight:800;
+  color:var(--primary-blue);
+}
+
+/* ==========================================================
+   SIMPLE NIGHT PASS CHECKER FOR TODAY
+   ========================================================== */
+.nv-header {
+  margin-bottom: 16px;
+}
+
+.nv-title {
+  margin: 0;
+  font-size: 1.48rem;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: -0.02em;
+}
+
+.nv-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+/* Search Box Panel */
+.nv-check-panel {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+.nv-lookup-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nv-input-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.nv-input-wrap i,
+.nv-input-wrap svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: 15px;
+  color: #9ca3af;
+  font-size: 0.82rem;
+  pointer-events: none;
+}
+
+.nv-input-wrap input {
+  width: 100%;
+  height: 42px;
+  padding: 8px 12px 8px 36px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  font-size: 0.9rem;
+  color: #111827;
+  background: #f9fafb;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.nv-input-wrap input:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+}
+
+.nv-check-btn {
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 7px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: none;
+}
+
+/* Clear Yes / No Verdict Box */
+.nv-verdict {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid #e5e7eb;
+}
+
+.nv-verdict.has-pass {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.nv-verdict.no-pass {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.nv-verdict-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.nv-verdict.has-pass .nv-verdict-badge {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.nv-verdict.no-pass .nv-verdict-badge {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.nv-verdict-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.nv-verdict-headline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nv-verdict-plate {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.nv-verdict-status {
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.nv-verdict.has-pass .nv-verdict-status {
+  color: #15803d;
+}
+
+.nv-verdict.no-pass .nv-verdict-status {
+  color: #dc2626;
+}
+
+.nv-verdict-detail {
+  margin: 3px 0 0;
+  font-size: 0.81rem;
+  color: #4b5563;
+}
+
+.nv-btn-clear {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.nv-btn-clear:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: #111827;
+}
+
+/* Today's Valid Night Passes List */
+.nv-panel {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.nv-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 18px;
+  border-bottom: 1px solid #eef0f3;
+}
+
+.nv-panel-head h2 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.nv-count {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #15803d;
+  background: #dcfce7;
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+
+.nv-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.nv-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 18px;
+  border-bottom: 1px solid #f3f4f6;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.nv-row:last-child {
+  border-bottom: none;
+}
+
+.nv-row:hover {
+  background: #fafafa;
+}
+
+.nv-plate {
+  min-width: 116px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.nv-details {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nv-owner {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.nv-meta {
+  font-size: 0.78rem;
+  color: #6b7280;
+}
+
+.nv-valid-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #15803d;
+  flex-shrink: 0;
+}
+
+.nv-empty {
+  padding: 34px 18px;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 700px) {
+  .nv-lookup-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nv-row {
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    gap: 6px;
+  }
+
+  .nv-valid-pill {
+    margin-left: auto;
+  }
+}

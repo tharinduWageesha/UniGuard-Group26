@@ -1,0 +1,79 @@
+/* =====================================================
+   SUPPORT REQUESTS STYLES (MEMBER 4 - UNIFIED THEME)
+===================================================== */
+
+/* Action Buttons Container */
+.action-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.view-btn {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  border: none;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.view-btn:hover {
+  background: #dbeafe;
+  color: var(--color-primary-dark);
+}
+
+.delete-btn {
+  background: var(--color-danger-light);
+  color: var(--color-danger);
+  border: none;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.delete-btn:hover {
+  background: #fca5a5;
+  color: #b91c1c;
+}
+
+.category-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  background: #f1f5f9;
+  color: var(--color-text-body);
+}
+
+/* Status Badges */
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.status-badge.status-pending {
+  background: var(--color-warning-light);
+  color: var(--color-warning);
+}
+
+.status-badge.status-progress {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.status-badge.status-resolved {
+  background: var(--color-success-light);
+  color: var(--color-success);
+}

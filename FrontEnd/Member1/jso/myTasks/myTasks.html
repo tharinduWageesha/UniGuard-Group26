@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniGuard - My Tasks</title>
+
+  <link rel="stylesheet" href="../../assets/css/common.css?v=2.1">
+  <link rel="stylesheet" href="styles.css?v=2.4">
+  <link rel="stylesheet" href="/Uniguard/FrontEnd/Member1/jso/jso-notifications.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand-header">
+        <div class="brand-logo">
+          <img src="../../images/logo.png" alt="" class="logopng">
+        </div>
+        <div class="brand-text">
+          <h2>UniGuard Security</h2>
+          <p>Junior Security Officer</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <span class="menu-label">JSO OPERATIONS</span>
+        <a href="../dashboard/index.html" class="nav-item"><i class="fa-solid fa-chart-line"></i> JSO Dashboard</a>
+        <a href="myTasks.html" class="nav-item active"><i class="fa-solid fa-tasks"></i> My Tasks</a>
+        <a href="../scanBarcode/scanner.html" class="nav-item"><i class="fa-solid fa-barcode"></i> Scan Barcode</a>
+        <a href="../visitorEntry/visitorEntry.html" class="nav-item"><i class="fa-solid fa-id-card"></i> Visitor Entry</a>
+        <a href="../nightVehicle/nightVehicle.html" class="nav-item"><i class="fa-solid fa-car-side"></i> Night Vehicle Entry</a>
+        <a href="../vehicleRecords/vehicleRecords.html" class="nav-item"><i class="fa-solid fa-clipboard-list"></i> Vehicle Records</a>
+        <a href="../lostFound/lostFound.html" class="nav-item"><i class="fa-solid fa-box"></i> Lost &amp; Found</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" data-href="/Uniguard/FrontEnd/Member1/jso/loginPage.html" onclick="handleJsoDirectLogout(event)"><i class="fa-solid fa-power-off"></i> LOGOUT</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-wrapper">
+
+      <!-- TOPBAR HEADER -->
+      <header class="topbar">
+        <div class="welcome-greet">
+          <div class="welcome-icon"><i class="fa-solid fa-sun"></i></div>
+          <div class="welcome-text">
+            <span class="welcome-hi">Good morning,</span>
+            <span class="welcome-name">L.</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="time-display">
+            <span id="current-time" class="time-text">--:--:-- PM</span>
+            <span id="current-date" class="date-text">-- ---- ----</span>
+          </div>
+
+          <div class="notification-wrapper">
+            <div class="notification-icon" id="notifBell">
+              <i class="fa-regular fa-bell"></i>
+              <span class="badge" id="notifBadge" style="display:none;">0</span>
+            </div>
+            <div class="notification-dropdown" id="notifDropdown">
+              <div class="notif-header">
+                <h4>Notifications</h4>
+                <a href="#" id="notifMarkRead">Mark all as read</a>
+              </div>
+              <div class="notif-list">
+                <div style="padding: 1.5rem; text-align: center; color: #94a3b8; font-size: 0.82rem;">
+                  Loading notifications...
+                </div>
+              </div>
+              <a href="/Uniguard/FrontEnd/Member1/jso/myTasks/myTasks.html" class="notif-footer">View Assigned Duties &rarr;</a>
+            </div>
+          </div>
+
+          <a href="../myprofile.html" class="user-profile-link">
+            <div class="user-profile">
+              <div class="avatar-initial">SO</div>
+              <div class="user-info">
+                <span class="user-name">Security Officer</span>
+                <span class="user-role">JUNIOR SECURITY OFFICER</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </header>
+
+      <div class="dashboard-content">
+
+        <!-- SIMPLE HEADER -->
+        <div class="mt-header">
+          <div>
+            <h1 class="mt-title">My Tasks</h1>
+            <p class="mt-subtitle">Shift duties assigned by your OIC and field incidents you reported.</p>
+          </div>
+          <button type="button" class="btn-primary mt-report-btn" data-open-modal="reportIncidentModal">
+            <i class="fa-solid fa-plus"></i> Report Incident
+          </button>
+        </div>
+
+        <!-- COMPACT SUMMARY STRIP -->
+        <div class="mt-summary-strip">
+          <button type="button" class="mt-metric" onclick="jumpToTaskFilter('pending')">
+            <span class="mt-metric-num is-amber" id="statPending">0</span>
+            <span class="mt-metric-label">Pending</span>
+          </button>
+          <button type="button" class="mt-metric" onclick="jumpToTaskFilter('in-progress')">
+            <span class="mt-metric-num is-blue" id="statProgress">0</span>
+            <span class="mt-metric-label">In progress</span>
+          </button>
+          <button type="button" class="mt-metric" onclick="jumpToTaskFilter('completed')">
+            <span class="mt-metric-num is-green" id="statCompleted">0</span>
+            <span class="mt-metric-label">Completed</span>
+          </button>
+          <button type="button" class="mt-metric" onclick="switchMtTab('incidents')">
+            <span class="mt-metric-num is-red" id="statIncidentsFiled">0</span>
+            <span class="mt-metric-label">Incidents filed</span>
+          </button>
+        </div>
+
+        <!-- SINGLE CLEAN TABBED WORKSPACE -->
+        <section class="mt-panel">
+          <div class="mt-toolbar">
+            <div class="mt-tabs" role="tablist">
+              <button type="button" class="mt-tab active" data-mt-tab="tasks" onclick="switchMtTab('tasks')">
+                Assigned Duties <span class="mt-tab-count" id="tabTasksCount">0</span>
+              </button>
+              <button type="button" class="mt-tab" data-mt-tab="incidents" onclick="switchMtTab('incidents')">
+                Filed Incidents <span class="mt-tab-count" id="tabIncidentsCount">0</span>
+              </button>
+            </div>
+
+            <!-- Controls for Assigned Duties -->
+            <div class="mt-controls" id="taskControls">
+              <div class="mt-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="taskSearch" placeholder="Search task, sector, or ID...">
+              </div>
+              <select id="filterStatus" class="mt-select" aria-label="Filter duties by status">
+                <option value="all">All statuses</option>
+                <option value="pending">Pending</option>
+                <option value="in-progress">In progress</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+
+            <!-- Controls for Filed Incidents -->
+            <div class="mt-controls" id="incidentControls" style="display:none;">
+              <div class="mt-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="incidentSearch" placeholder="Search type, location, or ID...">
+              </div>
+              <select id="filterIncidentStatus" class="mt-select" aria-label="Filter incidents by status">
+                <option value="all">All statuses</option>
+                <option value="pending-review">Awaiting OIC</option>
+                <option value="reviewed">Reviewed</option>
+                <option value="critical">Critical</option>
+                <option value="resolved">Resolved</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- TAB 1: ASSIGNED DUTIES LIST -->
+          <div class="mt-tab-panel active" id="mt-panel-tasks">
+            <div class="mt-list" id="taskList">
+              <div class="mt-empty">Loading assigned duties...</div>
+            </div>
+            <div class="mt-footer" id="taskPagination" style="display:none;">
+              <span class="mt-page-info" id="taskPageInfo"></span>
+              <div class="mt-page-btns">
+                <button type="button" class="mt-page-btn" id="taskPrevBtn">Previous</button>
+                <button type="button" class="mt-page-btn" id="taskNextBtn">Next</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: FILED INCIDENTS LIST -->
+          <div class="mt-tab-panel" id="mt-panel-incidents">
+            <div class="mt-list" id="incidentList">
+              <div class="mt-empty">Loading filed incidents...</div>
+            </div>
+            <div class="mt-footer" id="incidentPagination" style="display:none;">
+              <span class="mt-page-info" id="incidentPageInfo"></span>
+              <div class="mt-page-btns">
+                <button type="button" class="mt-page-btn" id="incidentPrevBtn">Previous</button>
+                <button type="button" class="mt-page-btn" id="incidentNextBtn">Next</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <div>UNIGUARD SECURITY MANAGEMENT SYSTEM</div>
+        <div>UNIVERSITY OF COLOMBO, SRI LANKA</div>
+        <div>&copy; All rights reserved</div>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <!-- TASK DETAILS MODAL -->
+  <div class="modal-overlay" id="taskDetailsModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Task Details</h3>
+        <button class="modal-close" data-close-modal><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="scan-result-card">
+          <dl>
+            <dt>Task</dt><dd id="detailTitle">--</dd>
+            <dt>Sector</dt><dd id="detailSector">--</dd>
+            <dt>Priority</dt><dd id="detailPriority">--</dd>
+            <dt>Deadline</dt><dd id="detailDeadline">--</dd>
+            <dt>Assigned By</dt><dd id="detailAssignedBy">--</dd>
+            <dt>Instructions</dt><dd id="detailInstructions">--</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" data-close-modal>Close</button>
+        <button class="btn-primary" id="acceptTaskBtn">Accept Task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REPORT INCIDENT MODAL -->
+  <div class="modal-overlay" id="reportIncidentModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Report Incident</h3>
+        <button class="modal-close" data-close-modal><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-subtitle">Submit a field incident report directly to your Officer In Charge (OIC).</p>
+        <form class="std-form" id="incidentForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Incident Type</label>
+              <select class="form-control" id="incidentType" required>
+                <option value="">Select type</option>
+                <option>Unauthorized Access</option>
+                <option>Suspicious Activity</option>
+                <option>Property Damage</option>
+                <option>Medical Emergency</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Location</label>
+              <input type="text" class="form-control" id="incidentLocation" placeholder="e.g. Science Block, Gate 2" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Incident Details</label>
+            <textarea class="form-control" id="incidentDetails" rows="4" placeholder="Describe what happened..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Attach Evidence (optional)</label>
+            <input type="file" class="form-control" id="incidentEvidence" accept="image/*,video/*" multiple>
+            <div id="incidentEvidencePreview" style="display: none; margin-top: 10px; gap: 8px; flex-wrap: wrap;"></div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" data-close-modal>Cancel</button>
+        <button class="btn-primary" id="submitIncidentBtn">Submit Report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW REPORTED INCIDENT DETAILS MODAL -->
+  <div class="modal-overlay" id="viewIncidentModal">
+    <div class="modal-box" style="max-width: 600px;">
+      <div class="modal-header">
+        <h3>Incident Report Details</h3>
+        <button class="modal-close" data-close-modal><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="scan-result-card">
+          <dl>
+            <dt>Code</dt><dd id="viewIncCode" style="font-weight: 700;">--</dd>
+            <dt>Type</dt><dd id="viewIncType" style="font-weight: 600;">--</dd>
+            <dt>Location</dt><dd id="viewIncLocation">--</dd>
+            <dt>Reported</dt><dd id="viewIncDate">--</dd>
+            <dt>Review</dt><dd id="viewIncReviewStatus">--</dd>
+            <dt>Status</dt><dd id="viewIncStatus">--</dd>
+            <dt>Assigned OIC</dt><dd id="viewIncOic">--</dd>
+            <dt>Details</dt><dd id="viewIncDescription" style="white-space: pre-wrap; line-height: 1.5;">--</dd>
+          </dl>
+        </div>
+
+        <div id="viewIncDirectivesGroup" style="display: none; margin-top: 1rem; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 12px;">
+          <span style="font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: #1e40af; display: block; margin-bottom: 4px;">
+            OIC Remarks / Directives
+          </span>
+          <p id="viewIncDirectives" style="margin: 0; font-size: 0.86rem; color: #1e3a8a; line-height: 1.4;">--</p>
+        </div>
+
+        <div id="viewIncEvidenceGroup" style="display: none; margin-top: 1rem;">
+          <span style="font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: #64748b; display: block; margin-bottom: 6px;">
+            Attached Evidence
+          </span>
+          <div id="viewIncEvidenceGallery" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px;"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../assets/js/common.js?v=2.1"></script>
+  <script src="myTasks.js?v=2.4"></script>
+  <script src="/Uniguard/FrontEnd/Member1/jso/jso-notifications.js"></script>
+</body>
+</html>

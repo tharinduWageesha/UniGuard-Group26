@@ -1,0 +1,9 @@
+/* =====================================================
+   MY PROFILE STYLES (MEMBER 4 - UNIFIED THEME)
+===================================================== */
+
+@media (max-width: 900px) {
+  .profile-layout {
+    grid-template-columns: 1fr !important;
+  }
+}

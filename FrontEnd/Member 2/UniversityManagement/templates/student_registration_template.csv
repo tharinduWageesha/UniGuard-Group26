@@ -1,0 +1,3 @@
+Student ID,First Name,Last Name,NIC,Email,Phone,Date of Birth,Gender,Faculty,Department,Degree Programme,Academic Year,Address,City,District,Emergency Contact Name,Relationship,Emergency Phone
+2023/CS/101,Kasun,Perera,200212345678,kasun.p@stu.cmb.ac.lk,0771234567,2002-05-14,Male,Computing,Computer Science,BSc in Computer Science,3rd Year,No. 12 Reid Avenue,Colombo 07,Colombo,Nimal Perera,Father,0712345678
+2023/IS/045,Dilani,Silva,200356789012,dilani.s@stu.cmb.ac.lk,0719876543,2003-08-22,Female,Computing,Information Systems,BSc in Information Systems,2nd Year,45 Galle Road,Moratuwa,Colombo,Sunil Silva,Father,0779876543

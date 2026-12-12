@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniGuard - Student &amp; Staff Vehicle Barcodes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f5f7fa;
+      color: #111827;
+    }
+
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-left h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .topbar-left p {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      color: #1f2937;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover { background: #f3f4f6; }
+
+    .btn-primary {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover { background: #1d4ed8; }
+
+    .container {
+      max-width: 1180px;
+      margin: 20px auto;
+      padding: 0 20px 40px;
+    }
+
+    .toolbar {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar input,
+    .toolbar select {
+      height: 35px;
+      padding: 0 11px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      color: #111827;
+      background: #ffffff;
+      outline: none;
+    }
+
+    .toolbar input { width: 240px; }
+    .toolbar input:focus, .toolbar select:focus { border-color: #2563eb; }
+
+    .count-text {
+      font-size: 0.8rem;
+      color: #6b7280;
+      font-weight: 500;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+
+    .pass-sticker {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .sticker-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid #f1f3f5;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sticker-plate {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #111827;
+      letter-spacing: 0.03em;
+    }
+
+    .sticker-owner {
+      margin-top: 2px;
+      font-size: 0.81rem;
+      color: #4b5563;
+    }
+
+    .sticker-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .sticker-tag.approved { background: #dcfce7; color: #15803d; }
+    .sticker-tag.pending  { background: #fef3c7; color: #b45309; }
+    .sticker-tag.rejected { background: #fee2e2; color: #b91c1c; }
+
+    /* High-contrast pure white quiet zone for instant phone/laser scanning */
+    .sticker-barcode-box {
+      background: #ffffff;
+      padding: 18px 14px 12px;
+      text-align: center;
+      border-bottom: 1px solid #f1f3f5;
+    }
+
+    .sticker-barcode-box canvas {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+      background: #ffffff;
+    }
+
+    .sticker-code {
+      margin-top: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #111827;
+    }
+
+    .sticker-foot {
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.76rem;
+      color: #6b7280;
+      background: #fcfcfd;
+    }
+
+    .sticker-dl {
+      border: none;
+      background: none;
+      color: #2563eb;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .sticker-dl:hover { text-decoration: underline; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 40px 20px;
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.88rem;
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      .topbar, .toolbar, .sticker-dl { display: none !important; }
+      .container { margin: 0; padding: 0; max-width: 100%; }
+      .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .pass-sticker { border: 1px solid #9ca3af; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <h1>Student &amp; Staff Vehicle Barcodes</h1>
+      <p>Real CODE128 barcodes linked directly to your database — scan with Barcode to PC or print as windshield stickers.</p>
+    </div>
+    <div class="topbar-actions">
+      <a href="scanner.html" class="btn">&larr; Back to Scanner</a>
+      <button type="button" class="btn btn-primary" onclick="window.print()">Print Barcode Sheet</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="filters">
+        <input type="text" id="searchInput" placeholder="Search plate, owner, or barcode...">
+        <select id="roleFilter">
+          <option value="all">All Roles</option>
+          <option value="student">Students</option>
+          <option value="staff">Staff</option>
+        </select>
+        <select id="typeFilter">
+          <option value="all">All Pass Types</option>
+          <option value="standard">Standard Pass</option>
+          <option value="night">Night Pass</option>
+        </select>
+        <select id="statusFilter">
+          <option value="all">All Statuses</option>
+          <option value="approved">Approved Only</option>
+          <option value="pending">Pending Only</option>
+        </select>
+      </div>
+      <span class="count-text" id="countText">Loading...</span>
+    </div>
+
+    <div class="cards-grid" id="cardsGrid">
+      <div class="empty-state">Loading vehicle passes from database...</div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+  <script>
+    let allPasses = [];
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      await loadAllVehiclePasses();
+      document.getElementById("searchInput").addEventListener("input", renderCards);
+      document.getElementById("roleFilter").addEventListener("change", renderCards);
+      document.getElementById("typeFilter").addEventListener("change", renderCards);
+      document.getElementById("statusFilter").addEventListener("change", renderCards);
+    });
+
+    async function loadAllVehiclePasses() {
+      try {
+        const res = await fetch("/Uniguard/BackEnd/index.php?action=get_vehicle_passes&scope=all");
+        const json = await res.json();
+        allPasses = (res.ok && json.status === "success" && Array.isArray(json.data)) ? json.data : [];
+      } catch (err) {
+        console.error("Error loading vehicle passes:", err);
+        allPasses = [];
+      }
+      renderCards();
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cardsGrid");
+      const countEl = document.getElementById("countText");
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const role = document.getElementById("roleFilter").value;
+      const type = document.getElementById("typeFilter").value;
+      const status = document.getElementById("statusFilter").value;
+
+      const filtered = allPasses.filter((p) => {
+        const pRole = String(p.requester_role || "student").toLowerCase();
+        const pType = String(p.pass_type || "standard").toLowerCase();
+        const pStatus = String(p.status || "pending").toLowerCase();
+
+        if (role !== "all" && pRole !== role) return false;
+        if (type !== "all" && pType !== type) return false;
+        if (status !== "all" && pStatus !== status) return false;
+        if (q) {
+          const hay = `${p.vehicle_number || ""} ${p.requester_name || ""} ${p.barcode || ""} ${p.pass_code || ""} ${p.reg_staff_id || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      countEl.textContent = `${filtered.length} vehicle ${filtered.length === 1 ? "barcode" : "barcodes"}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">No vehicle passes found matching your filters.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((p) => {
+        const code = p.barcode || p.pass_code || p.vehicle_number;
+        const stLower = String(p.status || "Pending").toLowerCase();
+        const isNight = String(p.pass_type || "").toLowerCase() === "night";
+        const roleLabel = capitalize(p.requester_role || "Student");
+        const meta = [
+          isNight ? "Night Pass" : "Standard Pass",
+          p.vehicle_type || "Vehicle",
+          p.expire_date ? `Exp: ${p.expire_date}` : null
+        ].filter(Boolean).join(" · ");
+
+        return `
+          <article class="pass-sticker">
+            <div class="sticker-head">
+              <div>
+                <div class="sticker-plate">${esc(p.vehicle_number || "--")}</div>
+                <div class="sticker-owner">${esc(p.requester_name || "Holder")} &middot; ${esc(roleLabel)}</div>
+              </div>
+              <span class="sticker-tag ${esc(stLower)}">${esc(p.status || "Pending")}</span>
+            </div>
+            <div class="sticker-barcode-box">
+              <canvas id="bc-${p.id}"></canvas>
+              <div class="sticker-code">${esc(code)}</div>
+            </div>
+            <div class="sticker-foot">
+              <span>${esc(meta)}</span>
+              <button type="button" class="sticker-dl" onclick="downloadBarcodePng(${p.id}, '${escAttr(p.vehicle_number || code)}')">Download PNG</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Render crisp, high-contrast CODE128 barcodes
+      filtered.forEach((p) => {
+        const canvas = document.getElementById(`bc-${p.id}`);
+        const code = p.barcode || p.pass_code || p.vehicle_number;
+        if (canvas && code && typeof JsBarcode === "function") {
+          try {
+            JsBarcode(canvas, code, {
+              format: "CODE128",
+              background: "#ffffff",
+              lineColor: "#000000",
+              width: 2.5,
+              height: 82,
+              displayValue: false,
+              margin: 16
+            });
+          } catch (e) {
+            console.error("Barcode render error for", code, e);
+          }
+        }
+      });
+    }
+
+    window.downloadBarcodePng = function(id, label) {
+      const canvas = document.getElementById(`bc-${id}`);
+      if (!canvas) return;
+      const link = document.createElement("a");
+      link.download = `UniGuard_Barcode_${String(label).replace(/[^a-zA-Z0-9_-]/g, "_")}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    };
+
+    function capitalize(s) {
+      const str = String(s || "");
+      return str ? str.charAt(0).toUpperCase() + str.slice(1) : "";
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>'"]/g, (t) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[t]));
+    }
+
+    function escAttr(s) {
+      return String(s ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+  </script>
+</body>
+</html>

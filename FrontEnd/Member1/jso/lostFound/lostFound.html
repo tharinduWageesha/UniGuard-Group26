@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniGuard - JSO Lost &amp; Found</title>
+
+  <link rel="stylesheet" href="../../assets/css/common.css?v=2.1">
+  <link rel="stylesheet" href="styles.css?v=2.3">
+  <link rel="stylesheet" href="/Uniguard/FrontEnd/Member1/jso/jso-notifications.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand-header">
+        <div class="brand-logo">
+          <img src="../../images/logo.png" alt="" class="logopng">
+        </div>
+        <div class="brand-text">
+          <h2>UniGuard Security</h2>
+          <p>Junior Security Officer</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <span class="menu-label">JSO OPERATIONS</span>
+        <a href="../dashboard/index.html" class="nav-item"><i class="fa-solid fa-chart-line"></i> JSO Dashboard</a>
+        <a href="../myTasks/myTasks.html" class="nav-item"><i class="fa-solid fa-tasks"></i> My Tasks</a>
+        <a href="../scanBarcode/scanner.html" class="nav-item"><i class="fa-solid fa-barcode"></i> Scan Barcode</a>
+        <a href="../visitorEntry/visitorEntry.html" class="nav-item"><i class="fa-solid fa-id-card"></i> Visitor Entry</a>
+        <a href="../nightVehicle/nightVehicle.html" class="nav-item"><i class="fa-solid fa-car-side"></i> Night Vehicle Entry</a>
+        <a href="../vehicleRecords/vehicleRecords.html" class="nav-item"><i class="fa-solid fa-clipboard-list"></i> Vehicle Records</a>
+        <a href="lostFound.html" class="nav-item active"><i class="fa-solid fa-box"></i> Lost &amp; Found</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" data-href="/Uniguard/FrontEnd/Member1/jso/loginPage.html" onclick="handleJsoDirectLogout(event)"><i class="fa-solid fa-power-off"></i> LOGOUT</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-wrapper">
+
+      <!-- TOPBAR HEADER -->
+      <header class="topbar">
+        <div class="welcome-greet">
+          <div class="welcome-icon"><i class="fa-solid fa-sun"></i></div>
+          <div class="welcome-text">
+            <span class="welcome-hi">Good morning,</span>
+            <span class="welcome-name">Officer</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="time-display">
+            <span id="current-time" class="time-text">--:--:-- PM</span>
+            <span id="current-date" class="date-text">-- ---- ----</span>
+          </div>
+
+          <div class="notification-wrapper">
+            <div class="notification-icon" id="notifBell">
+              <i class="fa-regular fa-bell"></i>
+              <span class="badge" id="notifBadge" style="display:none;">0</span>
+            </div>
+            <div class="notification-dropdown" id="notifDropdown">
+              <div class="notif-header">
+                <h4>Notifications</h4>
+                <a href="#" id="notifMarkRead">Mark all as read</a>
+              </div>
+              <div class="notif-list">
+                <div style="padding: 1.5rem; text-align: center; color: #94a3b8; font-size: 0.82rem;">
+                  Loading notifications...
+                </div>
+              </div>
+              <a href="/Uniguard/FrontEnd/Member1/jso/lostFound/lostFound.html" class="notif-footer">Review Lost &amp; Found &rarr;</a>
+            </div>
+          </div>
+
+          <a href="../myprofile.html" class="user-profile-link">
+            <div class="user-profile">
+              <div class="avatar-initial">KP</div>
+              <div class="user-info">
+                <span class="user-name">K. L. Perera</span>
+                <span class="user-role">JUNIOR SECURITY OFFICER</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </header>
+
+      <div class="dashboard-content">
+
+        <!-- SIMPLE PAGE HEADER -->
+        <div class="lf-header">
+          <div>
+            <h1 class="lf-title">Lost &amp; Found</h1>
+            <p class="lf-subtitle">Marshal Office item log, student &amp; staff lost reports, and pickup claims.</p>
+          </div>
+          <button type="button" class="btn-primary lf-post-btn" data-open-modal="recordFoundModal">
+            <i class="fa-solid fa-plus"></i> Post Found Item
+          </button>
+        </div>
+
+        <!-- COMPACT SUMMARY STRIP -->
+        <div class="lf-summary-strip">
+          <button type="button" class="lf-metric" onclick="switchLfTab('found-feed')">
+            <span class="lf-metric-num" id="statFeed">0</span>
+            <span class="lf-metric-label">Found on feed</span>
+          </button>
+          <button type="button" class="lf-metric" onclick="switchLfTab('lost-reports')">
+            <span class="lf-metric-num is-amber" id="statLostReports">0</span>
+            <span class="lf-metric-label">Lost reports</span>
+          </button>
+          <button type="button" class="lf-metric" onclick="switchLfTab('claims')">
+            <span class="lf-metric-num is-amber" id="statClaims">0</span>
+            <span class="lf-metric-label">Pending claims</span>
+          </button>
+          <div class="lf-metric is-static">
+            <span class="lf-metric-num is-green" id="statReturned">0</span>
+            <span class="lf-metric-label">Returned this week</span>
+          </div>
+        </div>
+
+        <!-- SINGLE CLEAN TABBED WORKSPACE -->
+        <section class="lf-workspace">
+          <div class="lf-toolbar">
+            <div class="lf-tabs" role="tablist">
+              <button type="button" class="lf-tab active" data-lf-tab="found-feed" onclick="switchLfTab('found-feed')">
+                Found Items <span class="lf-tab-badge" id="tabFeedCount">0</span>
+              </button>
+              <button type="button" class="lf-tab" data-lf-tab="lost-reports" onclick="switchLfTab('lost-reports')">
+                Lost Reports <span class="lf-tab-badge" id="tabLostCount">0</span>
+              </button>
+              <button type="button" class="lf-tab" data-lf-tab="claims" onclick="switchLfTab('claims')">
+                Claims <span class="lf-tab-badge" id="tabClaimsCount">0</span>
+              </button>
+            </div>
+
+            <div class="lf-search">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="lfSearchInput" placeholder="Search item, location, or person...">
+            </div>
+          </div>
+
+          <!-- TAB 1: FOUND ITEMS FEED -->
+          <div class="lf-panel active" id="panel-found-feed">
+            <div class="lf-found-grid" id="feedGrid"></div>
+          </div>
+
+          <!-- TAB 2: LOST REPORTS (CLEAN FLAT LIST) -->
+          <div class="lf-panel" id="panel-lost-reports">
+            <div class="lf-list" id="lostReportsGrid"></div>
+          </div>
+
+          <!-- TAB 3: OWNERSHIP CLAIMS (CLEAN FLAT LIST) -->
+          <div class="lf-panel" id="panel-claims">
+            <div class="lf-list" id="claimsGrid"></div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <div>UNIGUARD SECURITY MANAGEMENT SYSTEM</div>
+        <div>UNIVERSITY OF COLOMBO, SRI LANKA</div>
+        <div>&copy; All rights reserved</div>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <!-- POST FOUND ITEM MODAL -->
+  <div class="modal-overlay" id="recordFoundModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Post Found Item</h3>
+        <button class="modal-close" data-close-modal><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-subtitle">Add an item found on campus or handed in at the Marshal Office so students and staff can see it.</p>
+        <form class="std-form" id="foundForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Item Name</label>
+              <input type="text" class="form-control" id="foundItemName" placeholder="e.g. Silver Wristwatch" required>
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select class="form-control" id="foundCategory">
+                <option value="Electronics">Electronics</option>
+                <option value="Documents / ID Cards">Documents / ID Cards</option>
+                <option value="Bags &amp; Wallets">Bags &amp; Wallets</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Other" selected>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Found Location</label>
+            <input type="text" class="form-control" id="foundLocation" placeholder="e.g. Cafeteria / Main Library" required>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea class="form-control" id="foundDescription" rows="3" placeholder="Brief description of the item..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Item Photo (optional)</label>
+            <input type="file" class="form-control" id="foundPhoto" accept="image/*">
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" data-close-modal>Cancel</button>
+        <button class="btn-primary" id="submitFoundBtn">Post Found Item</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVIEW LOST REPORT MODAL -->
+  <div class="modal-overlay" id="reviewLostReportModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Lost Item Report</h3>
+        <button class="modal-close" data-close-modal><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div id="lostReportPhotoWrap" style="display:none; margin-bottom:0.85rem;">
+          <img id="lostReportPhotoImg" src="" alt="Lost Item Photo" style="width:100%; max-height:190px; object-fit:cover; border-radius:6px; border:1px solid #e2e8f0;">
+        </div>
+        <div class="scan-result-card" style="margin-bottom:1rem;">
+          <dl>
+            <dt>Item</dt><dd id="lrItemName">--</dd>
+            <dt>Category</dt><dd id="lrCategory">--</dd>
+            <dt>Reported By</dt><dd id="lrReporter">--</dd>
+            <dt>Contact</dt><dd id="lrContact">--</dd>
+            <dt>Last Seen</dt><dd id="lrLocation">--</dd>
+            <dt>Date Lost</dt><dd id="lrDate">--</dd>
+            <dt>Description</dt><dd id="lrDescription">--</dd>
+          </dl>
+        </div>
+        <div class="form-group">
+          <label for="lrJsoMessage">Pickup message to owner</label>
+          <textarea class="form-control" id="lrJsoMessage" rows="3" placeholder="Let the owner know they can collect the item from the Marshal Office..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="markLostReturnedBtn">Mark Returned</button>
+        <button class="btn-primary" id="sendLostFoundMsgBtn">Notify Owner</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVIEW CLAIM MODAL -->
+  <div class="modal-overlay" id="reviewClaimModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Ownership Claim</h3>
+        <button class="modal-close" data-close-modal><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-subtitle">Confirm the claimant's details match the item before approving Marshal Office pickup.</p>
+        <div class="scan-result-card">
+          <dl>
+            <dt>Item</dt><dd id="claimItem">--</dd>
+            <dt>Claimant</dt><dd id="claimName">--</dd>
+            <dt>ID No.</dt><dd id="claimId">--</dd>
+            <dt>Match Notes</dt><dd id="claimNotes">--</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-danger" id="rejectClaimBtn">Reject</button>
+        <button class="btn-primary" id="approveClaimBtn">Approve Pickup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../assets/js/common.js?v=2.1"></script>
+  <script src="lostFound.js"></script>
+  <script src="/Uniguard/FrontEnd/Member1/jso/jso-notifications.js"></script>
+  <script>
+    function updateGreeting() {
+      const elements = document.querySelectorAll(".welcome-hi");
+      if (!elements.length) return;
+      const hour = new Date().getHours();
+      let greetingText = "Good morning";
+      if (hour >= 12 && hour < 17) greetingText = "Good afternoon";
+      else if (hour >= 17) greetingText = "Good evening";
+      elements.forEach((el) => {
+        const hasComma = (el.textContent || "").trim().endsWith(",");
+        el.textContent = greetingText + (hasComma ? "," : "");
+      });
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", updateGreeting);
+    } else {
+      updateGreeting();
+    }
+  </script>
+</body>
+</html>

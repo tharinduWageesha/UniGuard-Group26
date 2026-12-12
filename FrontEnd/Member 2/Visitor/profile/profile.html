@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | UniGuard Security</title>
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../visitor-notifications.css">
+</head>
+<body>
+  <div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+     <div class="sidebar-brand">
+       <div class="brand-logo">
+          <img src="../../images/WhatsApp Image 2026-07-24 at 17.24.27.jpeg" alt="UniGuard Logo" class="logo-img">
+        </div>
+
+    <div class="brand-text">
+        <h1>UniGuard Security</h1>
+        <p>VISITOR</p>
+    </div>
+</div>
+    <div class="sidebar-section-label">VISITOR PORTAL</div>
+    <nav class="sidebar-nav">
+      <a href="../dashboard/dashboard.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M3 3h8v8H3zM13 3h8v5h-8zM13 12h8v9h-8zM3 15h8v6H3z"/></svg><span>Dashboard</span></a>
+      <a href="../registerVisitor/registerVisitor.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg><span>Visitor Form</span></a>
+      <a href="../visitorPass/visitorPass.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M14 10h5M14 14h4"/></svg><span>Visitor Pass</span></a>
+      <a href="../approvalStatus/approvalStatus.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg><span>Approval Status</span></a>
+    </nav>
+    <div class="sidebar-logout">
+      <button class="btn-logout" type="button" data-logout><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>Logout</span></button>
+    </div>
+  </aside>
+    <div class="main-content">
+  <header class="topbar">
+    <button class="mobile-menu-toggle" type="button" data-menu-toggle><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+    <div class="welcome-greet">
+      <div class="welcome-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></div>
+      <div class="welcome-text">
+        <span class="welcome-hi">Good morning,</span>
+        <span class="welcome-name" id="topbarWelcomeName">Visitor</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-datetime">
+        <div class="time" data-clock-time>--:--:--</div>
+        <div class="date" data-clock-date>LOADING...</div>
+      </div>
+      <div class="topbar-notif">
+        <button class="notif-btn" type="button" data-notif-btn>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="17" height="17"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-badge">3</span>
+        </button>
+        <div class="notif-dropdown" data-notif-dropdown>
+          <div class="notif-dropdown-header">
+            <span>Notifications</span>
+            <span class="badge badge-info">3 New</span>
+          </div>
+          <div class="notif-dropdown-item">
+            <span class="notif-dot"></span>
+            <div>
+              <p>Your visitor pass has been approved.</p>
+              <span>5 minutes ago</span>
+            </div>
+          </div>
+          <div class="notif-dropdown-item">
+            <span class="notif-dot"></span>
+            <div>
+              <p>New announcement posted by University Management.</p>
+              <span>1 hour ago</span>
+            </div>
+          </div>
+          <div class="notif-dropdown-item">
+            <span class="notif-dot"></span>
+            <div>
+              <p>Reminder: upcoming campus event tomorrow.</p>
+              <span>Yesterday</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="../profile/profile.html" class="topbar-user">
+        <img id="topbarUserAvatar" src="https://i.pravatar.cc/80?img=12" alt="Visitor Avatar">
+        <div>
+          <div class="user-name" id="topbarUserName">Visitor</div>
+          <span class="role-badge">Visitor</span>
+        </div>
+      </a>
+    </div>
+  </header>
+      <main class="page-body">
+        <div class="page-banner">
+          <h2>My Profile</h2>
+        </div>
+
+        <div class="panel">
+          <div class="profile-header">
+            <div class="profile-avatar-wrap">
+              <img id="profileAvatarImg" src="https://i.pravatar.cc/160?img=12" alt="Visitor Avatar">
+              <div class="profile-avatar-edit" id="btnEditAvatar" title="Change Profile Picture" style="cursor:pointer;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2Z"/><circle cx="12" cy="13" r="4"/></svg></div>
+              <input type="file" id="avatarFileInput" accept="image/*" style="display:none;">
+            </div>
+            <div>
+              <h3 id="profileFullNameHeading">Visitor</h3>
+              <p id="profileSubHeading">Visitor &middot; Registered</p>
+            </div>
+          </div>
+
+          <div class="profile-tabs">
+            <button class="profile-tab active" data-tab="personal" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Personal Information</span>
+            </button>
+            <button class="profile-tab" data-tab="security" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>Security</span>
+            </button>
+            <button class="profile-tab" data-tab="emergency" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>Emergency Contact</span>
+            </button>
+          </div>
+          <div class="profile-tab-content active" data-tab-content="personal">
+            <form id="personalInfoForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="pFullName">Full Name<span class="required">*</span></label>
+                  <input type="text" id="pFullName" name="pFullName" value="Kasun Perera" required>
+                  <span class="field-error">Full name is required.</span>
+                </div>
+                <div class="form-group">
+                  <label for="pNic">NIC<span class="required">*</span></label>
+                  <input type="text" id="pNic" name="pNic" value="200145601234" required>
+                  <span class="field-error">NIC is required.</span>
+                </div>
+                <div class="form-group">
+                  <label for="pEmail">Email Address<span class="required">*</span></label>
+                  <input type="email" id="pEmail" name="pEmail" value="kasun.perera@email.com" required>
+                  <span class="field-error">A valid email is required.</span>
+                </div>
+                <div class="form-group">
+                  <label for="pContact">Contact Number<span class="required">*</span></label>
+                  <input type="tel" id="pContact" name="pContact" value="077 123 4567" required>
+                  <span class="field-error">A valid contact number is required.</span>
+                </div>
+                <div class="form-group full">
+                  <label for="pAddress">Home Address</label>
+                  <textarea id="pAddress" name="pAddress" placeholder="Street, City">45/2, Galle Road, Colombo 06</textarea>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="reset" class="btn btn-secondary">Cancel</button>
+                <button type="submit" class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M20 6 9 17l-5-5"/></svg>Save Changes</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="profile-tab-content" data-tab-content="security">
+            <form id="securityForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="currentPassword">Current Password<span class="required">*</span></label>
+                  <input type="password" id="currentPassword" name="currentPassword" placeholder="Enter current password" required>
+                  <span class="field-error">Current password is required.</span>
+                </div>
+                <div class="form-group"></div>
+                <div class="form-group">
+                  <label for="newPassword">New Password<span class="required">*</span></label>
+                  <input type="password" id="newPassword" name="newPassword" placeholder="At least 8 characters" required>
+                  <span class="field-error">Password must be at least 8 characters.</span>
+                </div>
+                <div class="form-group">
+                  <label for="confirmPassword">Confirm New Password<span class="required">*</span></label>
+                  <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter new password" required>
+                  <span class="field-error">Passwords do not match.</span>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="reset" class="btn btn-secondary">Cancel</button>
+                <button type="submit" class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Update Password</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="profile-tab-content" data-tab-content="emergency">
+            <form id="emergencyForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="eName">Emergency Contact Name<span class="required">*</span></label>
+                  <input type="text" id="eName" name="eName" value="Nimal Perera" required>
+                  <span class="field-error">Contact name is required.</span>
+                </div>
+                <div class="form-group">
+                  <label for="eRelation">Relationship</label>
+                  <select id="eRelation" name="eRelation">
+                    <option value="parent" selected>Parent</option>
+                    <option value="spouse">Spouse</option>
+                    <option value="sibling">Sibling</option>
+                    <option value="friend">Friend</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label for="ePhone">Emergency Contact Number<span class="required">*</span></label>
+                  <input type="tel" id="ePhone" name="ePhone" value="077 987 6543" required>
+                  <span class="field-error">A valid contact number is required.</span>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="reset" class="btn btn-secondary">Cancel</button>
+                <button type="submit" class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M20 6 9 17l-5-5"/></svg>Save Changes</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+  <footer class="app-footer">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg> UNIGUARD SECURITY MANAGEMENT SYSTEM</span>
+    <span>UNIVERSITY OF COLOMBO, SRI LANKA</span>
+    <span>&copy; ALL RIGHTS RESERVED</span>
+  </footer>
+    </div>
+  </div>
+  <script src="../../../auth.js"></script>
+  <script src="../../shared/base.js"></script>
+  <script src="profile.js"></script>
+  <script src="../visitor-notifications.js"></script>
+<script>
+
+function updateGreeting() {
+  const elements = document.querySelectorAll(".welcome-hi");
+  if (!elements.length) return;
+  const hour = new Date().getHours();
+  let greetingText = "Good morning";
+  if (hour >= 12 && hour < 17) {
+    greetingText = "Good afternoon";
+  } else if (hour >= 17) {
+    greetingText = "Good evening";
+  }
+  elements.forEach((el) => {
+    const text = el.textContent || "";
+    const hasComma = text.trim().endsWith(",");
+    el.textContent = greetingText + (hasComma ? "," : "");
+  });
+}
+
+(function() { if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", updateGreeting); } else { updateGreeting(); } })();
+</script>
+</body>
+</html>

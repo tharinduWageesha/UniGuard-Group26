@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help Centre Dashboard | UniGuard Security</title>
+  <link rel="stylesheet" href="../Member 2/shared/base.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">
+          <img src="../Member 2/images/WhatsApp Image 2026-07-24 at 17.24.27.jpeg" alt="UniGuard Logo" class="logo-img">
+        </div>
+        <div class="brand-text">
+          <h1>UniGuard Security</h1>
+          <p>HELP CENTRE</p>
+        </div>
+      </div>
+
+      <div class="sidebar-section-label">HELP CENTRE OPERATIONS</div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M3 3h8v8H3zM13 3h8v5h-8zM13 12h8v9h-8zM3 15h8v6H3z"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="faq.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>FAQs</span>
+        </a>
+        <a href="categories.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span>Categories</span>
+        </a>
+        <a href="support.html" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Requests</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-logout">
+        <button class="btn-logout" type="button" data-logout>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <div class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu-toggle" type="button" data-menu-toggle><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+        <div class="welcome-greet">
+          <div class="welcome-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></div>
+          <div class="welcome-text">
+            <span class="welcome-hi">Good morning,</span>
+            <span class="welcome-name">Support Agent</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-datetime">
+            <div class="time" data-clock-time>--:--:--</div>
+            <div class="date" data-clock-date>LOADING...</div>
+          </div>
+          <div class="topbar-notif">
+            <button class="notif-btn" type="button" data-notif-btn aria-label="Notifications">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="17" height="17"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="notif-badge">3</span>
+            </button>
+            <div class="notif-dropdown" data-notif-dropdown>
+              <div class="notif-dropdown-header">
+                <span>Notifications</span>
+                <span class="badge badge-info">3 New</span>
+              </div>
+              <div class="notif-dropdown-item">
+                <span class="notif-dot"></span>
+                <div>
+                  <p>New support ticket submitted by visitor.</p>
+                  <span>5 minutes ago</span>
+                </div>
+              </div>
+              <div class="notif-dropdown-item">
+                <span class="notif-dot"></span>
+                <div>
+                  <p>FAQ category updated.</p>
+                  <span>1 hour ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <a href="profile.html" class="topbar-user">
+            <img src="https://i.pravatar.cc/80?img=12" alt="Support Agent">
+            <div>
+              <div class="user-name">Support Agent</div>
+              <span class="role-badge">HELP CENTRE AGENT</span>
+            </div>
+          </a>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <div class="page-banner">
+          <h2>Help Centre Dashboard</h2>
+        </div>
+
+        <!-- STATS GRID -->
+        <div class="stats-grid">
+          <div class="stat-card accent-blue">
+            <div class="stat-label">Total FAQs</div>
+            <div class="stat-value"><strong id="totalFaqs">42</strong><span>Published articles</span></div>
+          </div>
+          <div class="stat-card accent-green">
+            <div class="stat-label">Categories</div>
+            <div class="stat-value"><strong id="totalCategories">8</strong><span>Active topics</span></div>
+          </div>
+          <div class="stat-card accent-orange">
+            <div class="stat-label">Pending Requests</div>
+            <div class="stat-value"><strong id="pendingRequests">15</strong><span>Awaiting response</span></div>
+          </div>
+          <div class="stat-card accent-purple" style="border-left: 4px solid #8b5cf6;">
+            <div class="stat-label">Resolved Requests</div>
+            <div class="stat-value"><strong id="resolvedRequests">27</strong><span>Closed tickets</span></div>
+          </div>
+        </div>
+
+        <!-- RECENT REQUESTS PANEL -->
+        <div class="panel" style="margin-bottom: 24px;">
+          <div class="table-toolbar" style="margin-bottom: 16px;">
+            <h3 class="panel-title" style="margin-bottom: 0;">Recent Support Requests</h3>
+            <a href="support.html" class="btn btn-secondary btn-sm" id="viewAllButton">View All Requests</a>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Visitor</th>
+                  <th>Subject</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="requestTableBody">
+                <tr>
+                  <td class="cell-primary">Amal Perera</td>
+                  <td>Visitor Pass Inquiry</td>
+                  <td><span class="badge badge-warning">Open</span></td>
+                  <td>20/09/2026</td>
+                  <td><a href="support.html" class="btn btn-secondary btn-sm">View</a></td>
+                </tr>
+                <tr>
+                  <td class="cell-primary">Nimal Fernando</td>
+                  <td>Login Issue</td>
+                  <td><span class="badge badge-success">Resolved</span></td>
+                  <td>20/09/2026</td>
+                  <td><a href="support.html" class="btn btn-secondary btn-sm">View</a></td>
+                </tr>
+                <tr>
+                  <td class="cell-primary">Fathima Razi</td>
+                  <td>Lecturer Meeting Request</td>
+                  <td><span class="badge badge-info">Pending</span></td>
+                  <td>19/09/2026</td>
+                  <td><a href="support.html" class="btn btn-secondary btn-sm">View</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- QUICK ACTIONS PANEL -->
+        <div class="panel">
+          <h3 class="panel-title" style="margin-bottom: 16px;">Quick Actions</h3>
+          <div class="quick-actions-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+            <button type="button" class="btn btn-secondary" id="addFaqButton" onclick="window.location.href='faq.html'" style="display: flex; align-items: center; justify-content: flex-start; gap: 12px; padding: 16px; height: auto; text-align: left;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22" style="color: var(--color-primary); flex-shrink: 0;"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+              <div>
+                <strong style="display: block; font-size: 14px; color: var(--color-text-dark);">Add FAQ</strong>
+                <span style="font-size: 12px; color: var(--color-text-muted);">Create a new help question</span>
+              </div>
+            </button>
+
+            <button type="button" class="btn btn-secondary" id="viewRequestsButton" onclick="window.location.href='support.html'" style="display: flex; align-items: center; justify-content: flex-start; gap: 12px; padding: 16px; height: auto; text-align: left;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22" style="color: var(--color-primary); flex-shrink: 0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <div>
+                <strong style="display: block; font-size: 14px; color: var(--color-text-dark);">View Requests</strong>
+                <span style="font-size: 12px; color: var(--color-text-muted);">Manage visitor support tickets</span>
+              </div>
+            </button>
+
+            <button type="button" class="btn btn-secondary" id="manageCategoriesButton" onclick="window.location.href='categories.html'" style="display: flex; align-items: center; justify-content: flex-start; gap: 12px; padding: 16px; height: auto; text-align: left;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22" style="color: var(--color-primary); flex-shrink: 0;"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              <div>
+                <strong style="display: block; font-size: 14px; color: var(--color-text-dark);">Manage Categories</strong>
+                <span style="font-size: 12px; color: var(--color-text-muted);">Organize FAQ topics</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg> UNIGUARD SECURITY MANAGEMENT SYSTEM</span>
+        <span>UNIVERSITY OF COLOMBO, SRI LANKA</span>
+        <span>&copy; ALL RIGHTS RESERVED</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../auth.js"></script>
+  <script src="../Member 2/shared/base.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
