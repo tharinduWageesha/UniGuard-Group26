@@ -171,7 +171,46 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 1rem 2rem;
-    background: var(--bg-main);
+    gap: 1rem;
+    color: #173b60;
+    background: linear-gradient(115deg, #b8dcff, #a7d1f5);
+    box-shadow: 0 8px 20px rgba(0, 95, 194, 0.14);
+}
+
+.topbar .welcome-greet {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.topbar .welcome-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0879e8;
+    background: #ffffff;
+}
+
+.topbar .welcome-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar .welcome-hi {
+    color: #456887;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.topbar .welcome-name {
+    color: #173b60;
+    font-size: 1rem;
+    font-weight: 800;
 }
 
 .search-bar {
@@ -216,13 +255,14 @@ body {
 .date-text {
     font-size: 0.65rem;
     font-weight: 700;
-    color: var(--text-muted);
+    color: #456887;
     text-transform: uppercase;
 }
 
 .notification-icon {
     position: relative;
-    background: #e2e8f0;
+    color: #0879e8;
+    background: #ffffff;
     width: 36px;
     height: 36px;
     border-radius: 50%;
@@ -250,7 +290,27 @@ body {
 
 .user-profile-link {
     text-decoration: none;
-    color: inherit;
+    color: #173b60;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    transition: background 0.2s ease;
+}
+
+.topbar .user-profile {
+    color: #173b60;
+    border-color: #b5d7f7;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.topbar .user-profile-link::after {
+    color: #315d83;
+}
+
+.topbar .user-profile-link:hover .user-profile {
+    border-color: #0879e8;
+    background: #f4faff;
 }
 
 .user-profile {
@@ -278,10 +338,19 @@ body {
 .user-role {
     font-size: 0.6rem;
     font-weight: 800;
-    background: #0f172a;
-    color: white;
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
     padding: 2px 6px;
     border-radius: 4px;
+}
+
+.topbar .user-profile .user-name {
+    color: #173b60;
+}
+
+.topbar .user-profile .user-role {
+    background: #eaf4ff;
+    color: #0879e8;
 }
 
 /* ==========================================
